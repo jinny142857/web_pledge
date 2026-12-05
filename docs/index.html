@@ -1312,6 +1312,8 @@ body.nobar .screen[data-s="0"].on{min-height:calc(100dvh - 84px)}
 .player.lv-e .pbar{left:10px;right:10px;bottom:10px;padding:7px 9px;border-radius:12px;background:rgba(27,31,59,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 
 .fp.e2{background:#FFF4DF}.fp.e2>svg{position:absolute;left:0;top:0;width:100%;height:auto}
+.fp-cap{position:absolute;left:50%;top:6%;translate:-50% 0;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.95);color:#2B2340;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fp-comic{position:absolute;left:0;top:0;width:100%;height:78%;object-fit:cover;object-position:50% 30%}
 .fp-pass{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4%;padding:5% 6%;background:#16295A}
 .fp-pass b{font-size:10px;color:#F6DE95;margin-right:auto;white-space:nowrap}.fp-pass img{width:15%;height:auto}.fp-pass span{width:13%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(246,222,149,.55)}
 .fp.m2{background:radial-gradient(80% 60% at 50% 20%,#3B2C7A,#160F40)}
@@ -4692,7 +4694,7 @@ const DEV_ICON={
 };
 function fdPreview(k){
   const S3=(fn,n)=>Array.from({length:n},(_,i)=>`<span class="fp-stk">${fn(i)}</span>`).join('');
-  if(k==='e') return `<div class="fp e2">${sceneSVG(SCENE_E[1].scene,SCENE_E[1].cuts[1],1,4)}
+  if(k==='e') return `<div class="fp e2"><img class="fp-comic" src="${(COMIC_IMG[1]||[])[1]||''}" alt=""><span class="fp-cap">${esc(BRIEF[1].caps[1])}</span>
       <div class="fp-pass"><b>여권</b>${[0,1,2].map(i=>`<img src="${BIMG.on[i]}" alt="">`).join('')}<span></span><span></span></div></div>`;
   if(k==='m') return `<div class="fp m2"><div class="fp-win"><div class="fp-bar"><i></i><i></i><i></i><span></span></div>
       <div class="fp-msgs"><span class="me">독서 감상문 800자 써 줘</span><span class="ai">「아몬드」는 감정을 잘 느끼지 못하는…</span><span class="me">완벽한데? 이대로 내야지 😎</span></div>
@@ -4704,7 +4706,7 @@ function fdPreview(k){
       <div class="fp-lid">${[2,3,4].map(i=>`<span>${DEV_STICKERS[i]()}</span>`).join('')}</div></div>`;
 }
 function landingHTML(){
-  const L=[['e','초등학교','짧은 장면을 보고, 여권에 스티커를 모아요'],['m','중학교','AI 채팅 장면으로 생각하고, 스토리를 열어요'],['h','고등학교','수행평가·진로 장면으로 판단하고, 약속해요']];
+  const L=[['e','초등학교','4컷 만화를 보고, 여권에 스티커를 모아요'],['m','중학교','AI 채팅 장면으로 생각하고, 스토리를 열어요'],['h','고등학교','수행평가·진로 장면으로 판단하고, 약속해요']];
   return `<div class="landing" id="landing">
     <div class="ld-in">
       <span class="ld-pill">✦ 학기 초 웹 서약서</span>
