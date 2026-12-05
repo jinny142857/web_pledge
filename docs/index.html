@@ -3774,39 +3774,39 @@ function playChat(gi){
   const K=LV==='e'?1.25:1, T=(fn,ms)=>BRT.timers.push(setTimeout(fn,ms*K)), bars=pl.querySelectorAll('.pbar b'), R=reduced();
   const runBar=(i,ms)=>{ ms*=K; const x=bars[i]; bars.forEach((y,j)=>{ if(j<i){ y.style.transition='none'; y.style.width='100%'; } }); x.style.transition='none'; x.style.width='0'; void x.offsetWidth; x.style.transition=`width ${ms}ms linear`; x.style.width='100%'; };
   const add=(cls,html)=>{ pops.classList.remove('focus'); const d=document.createElement('div'); d.className='bb '+cls; d.innerHTML=html; msgs.appendChild(d); return d; };
-  let cur=350;
+  let cur=700;
   chat.forEach(([who,t,x],ci)=>{
     const n=t.length;
     if(who==='think'||who==='fr'){ const at=cur;
       T(()=>{ add(who, who==='fr'?`<span class="fav">${x&&x.av||'🙂'}</span><span class="fbody"><small>${esc(x&&x.n||'친구')}</small><span>${esc(t)}</span></span>`:`<span>${esc(t)}</span>`); SFX.play('on'); }, at+(who==='fr'?350:150));
       cur=at+(who==='fr'?350:150)+Math.min(1900,750+n*32); return; }
     if(who==='me'){
-      const typeMs=R?0:Math.min(1000,n*20), at=cur;
+      const typeMs=R?0:Math.min(1600,n*32), at=cur;
       if(!R) for(let i=1;i<=Math.ceil(n/2);i++) T(()=>{ ipt.textContent=t.slice(0,i*2); wipt.classList.add('typing'); }, at+i*(typeMs/Math.ceil(n/2)));
       T(()=>{ ipt.textContent=''; wipt.classList.remove('typing');
         add('me', (x&&x.file?`<span class="att"><span class="thumb">${x.thumb||'🖼'}</span><span><b>${esc(x.file)}</b><small>${esc(x.size||'')}</small></span></span>`:'')+(t?`<span>${esc(t)}</span>`:'')); SFX.play('on'); }, at+typeMs+180);
-      cur=at+typeMs+180+450+Math.min(550,n*6);
+      cur=at+typeMs+180+900+Math.min(1000,n*12);
     } else if(who==='ai'){
-      const stm=R?0:Math.min(1700,Math.max(500,n*17)), at=cur;
+      const stm=R?0:Math.min(2800,Math.max(800,n*28)), at=cur;
       T(()=>add('ai typing','<i></i><i></i><i></i>'), at);
       T(()=>{ const tp=msgs.querySelector('.typing'); if(tp) tp.remove();
         const d=add('ai','<span class="tx"></span>'+(x&&x.imgs?`<span class="igrid">${x.imgs.map(([e,a,b])=>`<span class="itile"><span class="ie">${e}</span><b>${esc(a)}</b><small>${esc(b)}</small></span>`).join('')}</span>`:''));
         const tx=d.querySelector('.tx'); SFX.play('on');
         if(!stm){ tx.textContent=t; d.classList.add('done'); return; }
         const step=Math.max(16,Math.floor(stm/n*3)); let i=0;
-        const tick=()=>{ i=Math.min(n,i+3); tx.textContent=t.slice(0,i); if(i<n) T(tick,step); else d.classList.add('done'); }; tick(); }, at+550);
-      cur=at+550+stm+Math.min(1150,450+n*6)+(x&&x.imgs?650:0);
+        const tick=()=>{ i=Math.min(n,i+3); tx.textContent=t.slice(0,i); if(i<n) T(tick,step); else d.classList.add('done'); }; tick(); }, at+950);
+      cur=at+950+stm+Math.min(2200,900+n*14)+(x&&x.imgs?1000:0);
     } else if(who==='pop'){
       const at=cur;
       T(()=>{ pops.insertAdjacentHTML('beforeend',popHTML(x)); const el=pops.lastElementChild; requestAnimationFrame(()=>el.classList.add('on'));
         if(/^(banner|warn|search)$/.test(x.k)) pops.classList.add('focus');
         SFX.play(x.k==='submit'?'sparkle':x.k==='warn'||x.k==='search'?'off':'on'); }, at);
-      const hold=Math.round((x.hold||2400)*(x.k==='banner'||x.k==='warn'?1:.75));
+      const hold=Math.round((x.hold||2400)*1.15);
       if(ci<chat.length-1) T(()=>{ const el=pops.lastElementChild; if(el){ el.classList.remove('on'); setTimeout(()=>el.remove(),350); } pops.classList.remove('focus'); }, at+hold-150);
       cur=at+hold;
     }
   });
-  const tChat=cur+150, tFreeze=2700, tMean=4500;
+  const tChat=cur+300, tFreeze=3800, tMean=5600;
   runBar(0,tChat);
   T(()=>{ pops.classList.add('out'); fz.classList.add('on'); runBar(1,tFreeze); }, tChat);
   T(()=>{ fz.classList.remove('on'); pl.querySelector('.pmean').classList.add('on'); runBar(2,tMean); SFX.play('sparkle'); }, tChat+tFreeze);
