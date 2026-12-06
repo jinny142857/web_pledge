@@ -190,8 +190,30 @@ body.opn-on{overflow:hidden}
 .cj.cjm .cj-slot{animation:none;opacity:.35}
 .cj.cjm .cj-slot.on{opacity:1;animation:jkIn .6s cubic-bezier(.2,1.5,.4,1) both}
 .cj-cap{text-align:center;color:#C9D2FF;font-size:14.5px;line-height:1.6}.cj-cap b{color:#fff}
-.opn.m.run .cj{animation:jkWear .9s ease forwards}
+
 @keyframes jkWear{40%{transform:scale(1.06)}100%{transform:scale(.6) translateY(-40%);opacity:0}}
+
+/* 칭호 카드 앨범 (포토박스 · 세로로 열림) */
+.pbox{position:relative;width:296px;max-width:100%;height:210px;margin:8px auto 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:height .7s cubic-bezier(.3,1.25,.4,1)}
+.pbox.open{height:300px}
+.pb-tray{position:absolute;left:10px;right:10px;bottom:0;height:178px;border-radius:14px;background:linear-gradient(#C9D0EE,#DCE1F5);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.pb-tab{display:none}
+.pb-cards{position:absolute;left:0;right:0;bottom:60px;display:flex;justify-content:center}
+.pb-card{position:absolute;bottom:0;width:66px;padding:5px 5px 7px;border-radius:6px;background:#FAF8F3;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .7s cubic-bezier(.3,1.3,.4,1) calc(.15s + var(--k)*.07s);transform:translateX(calc((var(--k) - 2) * 16px)) translateY(20px) rotate(calc((var(--k) - 2) * 2deg)) scale(.9);text-align:center}
+.pb-ph{aspect-ratio:256/362;width:100%}.pb-ph svg{width:100%;height:100%;display:block}
+.pb-card span{display:block;margin-top:3px;font-size:9.5px;font-weight:700;color:#5E5A54;white-space:nowrap;overflow:hidden}
+.pb-card.on span{color:var(--c);filter:brightness(.75)}
+.pb-lip{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:3}
+.pb-lip svg{width:100%;height:100%;display:block}
+.pb-lip b{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;letter-spacing:.22em;color:#6E77A6}
+.pb-sleeve{position:absolute;left:0;right:0;bottom:-6px;height:190px;z-index:5;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(135deg,rgba(123,140,255,.95),rgba(150,110,240,.9) 60%,rgba(110,90,210,.94));box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .5s .2s}
+.pb-sleeve small{font-size:12px;opacity:.85}.pb-sleeve b{font-size:22px;margin:2px 0}.pb-sleeve em{font-style:normal;font-size:12px;opacity:.9}
+.pb-sleeve u{display:block;height:1px;background:rgba(255,255,255,.35);margin-top:7px;text-decoration:none}
+.pbox.open .pb-sleeve{transform:translateY(110%);opacity:0;pointer-events:none}
+.pbox.open .pb-card{transform:translateX(calc((var(--k) - 2) * 54px)) translateY(calc(-26px + (var(--k) - 2) * (var(--k) - 2) * 4px)) rotate(calc((var(--k) - 2) * 6deg))}
+.pbox.open .pb-card:hover{transform:translateX(calc((var(--k) - 2) * 54px)) translateY(-56px) scale(1.1);z-index:9}
+.pbox.big{transform:scale(1.06)}
+@media (max-width:380px){.pbox.open .pb-card{transform:translateX(calc((var(--k) - 2) * 46px)) translateY(-24px) rotate(calc((var(--k) - 2) * 6deg))}}
 </style>
 <style>
 
@@ -4409,7 +4431,7 @@ function boardHTML(pre){
     ${i===nx?`<span class="tb-pin">${n?'다음 미션':'여기부터'}</span>`:''}
     <span class="tb-b">${devSticker(i,!got)}</span>
     <b>${got?MTITLE[i]:'???'}</b><small>${esc(b.name)}${got?' · 획득':''}</small></button>`; }).join('');
-  return `<div class="tboard"><div class="tb-head"><span>AI·에듀테크 크루 재킷</span><b>칭호 ${n} / 5</b></div>${jacketHTML('cjm',true)}
+  return `<div class="tboard"><div class="tb-head"><span>AI·에듀테크 크루 칭호 앨범</span><b>칭호 ${n} / 5</b></div>${jacketHTML('cjm open',true)}
    <div class="tb-bar"><i style="width:${n*20}%"></i></div>
    <div class="tb-grid">${items}</div>
    <button type="button" class="tb-cta ${open?'open':''}" data-go="sign">${open?'✍️ 칭호 5개 완성! 서약하러 가기':'🔒 칭호 5개를 모으면 서약서가 열려요'}</button></div>`;
@@ -4494,29 +4516,28 @@ const MISSIONS_LV={
 if(MISSIONS_LV[LV]){ MISSIONS.splice(0,5,...MISSIONS_LV[LV]); MISSIONS[4].dh='🌱 광합성 실험 · 발표 자료'; }
 
 /* ═══════ 중·고 첫 화면 연출: 중=파우치 열기, 고=인증서 봉투 개봉 ═══════ */
-function jacketHTML(cls,useEarned){ const slots=[[36,33,-6,13],[64,33,6,13],[13,52,-14,10],[87,52,14,10],[50,64,0,13]];
- return `<div class="cj ${cls}">
-    <svg class="cj-svg" viewBox="0 0 400 400" aria-hidden="true">
-     <defs><linearGradient id="jkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34459A"/><stop offset="1" stop-color="#1E2A66"/></linearGradient>
-      <pattern id="jkt" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 L5 0" stroke="#fff" stroke-opacity=".05" stroke-width="1.2"/></pattern></defs>
-     <path d="M120 60 L160 44 Q200 70 240 44 L280 60 L360 110 L388 300 L332 312 L316 186 L312 370 L88 370 L84 186 L68 312 L12 300 L40 110 Z" fill="url(#jkg)"/>
-     <path d="M120 60 L160 44 Q200 70 240 44 L280 60 L360 110 L388 300 L332 312 L316 186 L312 370 L88 370 L84 186 L68 312 L12 300 L40 110 Z" fill="url(#jkt)"/>
-     <path d="M160 44 Q200 96 240 44 Q226 40 200 66 Q174 40 160 44Z" fill="#C9D2FF"/>
-     <path d="M200 66 L200 370" stroke="#14194A" stroke-width="3"/><path d="M200 66 L200 370" stroke="#AEB7D9" stroke-width="1.5" stroke-dasharray="2 5" transform="translate(5 0)"/>
-     <rect x="88" y="350" width="224" height="20" fill="#5B6BC4"/><rect x="12" y="292" width="56" height="18" rx="4" fill="#5B6BC4" transform="rotate(4 40 300)"/><rect x="332" y="292" width="56" height="18" rx="4" fill="#5B6BC4" transform="rotate(-4 360 300)"/>
-     <text x="200" y="345" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3" fill="#C9D2FF" font-family="Paperlogy,sans-serif">AI·EDUTECH CREW</text>
-    </svg>
-    ${slots.map(([x,y,r,w],k)=>`<span class="cj-slot ${useEarned&&S.earned[k]?'on':''}" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k*.32}s"><i></i>${devSticker(k,useEarned?!S.earned[k]:true)}</span>`).join('')}
-   </div>`; }
+function jacketHTML(cls,useEarned){
+ const n=S.earned.filter(Boolean).length;
+ const cards=BADGES.map((b,k)=>{ const got=useEarned&&S.earned[k];
+  return `<div class="pb-card ${got?'on':''}" style="--k:${k};--c:${b.color}"><div class="pb-ph">${devSticker(k,!got)}</div><span>${got?MTITLE[k]:'? ? ?'}</span></div>`; }).join('');
+ return `<div class="pbox ${cls}" role="button" tabindex="0" aria-label="칭호 카드 앨범 열기">
+  <div class="pb-tray"><div class="pb-cards">${cards}</div>
+   <div class="pb-lip"><svg viewBox="0 0 292 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H122 A24 22 0 0 0 170 0 H292 V70 A14 14 0 0 1 278 84 H14 A14 14 0 0 1 0 70 Z" fill="#E9ECF8"/></svg><b>TITLE CARDS · ${useEarned?n:0} / 5</b></div>
+   <i class="pb-tab"></i></div>
+  <div class="pb-sleeve"><small>${esc(INFO.school)}</small><b>AI·에듀테크 크루</b><em>칭호 카드 앨범 · 5 cards</em><u></u><u></u></div>
+ </div>`;
+}
+
+document.addEventListener('click',e=>{ const p=e.target.closest('.pbox'); if(!p||p.classList.contains('big')) return; e.stopPropagation(); p.classList.toggle('open'); SFX.play&&SFX.play('whoosh'); });
 function openingHTML(){
  const lg=INFO.logo||EMBLEM_C||EMBLEM; const logo=lg?`<image href="${lg}" x="-24" y="-24" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`:'';
  if(LV==='m'){ const slots=[[36,33,-6,13],[64,33,6,13],[13,52,-14,10],[87,52,14,10],[50,64,0,13]];
   return `<div class="opn m" id="opn" role="dialog" aria-label="AI·에듀테크 크루 재킷">
   <div class="opn-stage">
-   <p class="opn-t">${esc(INFO.school)}<b>AI·에듀테크 크루 재킷</b></p>
-   ${jacketHTML("",false)}
-   <p class="cj-cap">미션을 깰 때마다 칭호 패치가 재킷에 붙어요.<br><b>패치 5개</b>를 모으면 크루 재킷 완성!</p>
-   <button type="button" class="opn-go" id="opnGo">👆 재킷 입고 시작하기</button>
+   <p class="opn-t">${esc(INFO.school)}<b>AI·에듀테크 크루 칭호 앨범</b></p>
+   ${jacketHTML("big",false)}
+   <p class="cj-cap">미션을 깰 때마다 <b>칭호 카드</b>가 한 장씩 앨범에 들어와요.<br>5장을 모으면 크루 완성!</p>
+   <button type="button" class="opn-go" id="opnGo">👆 앨범 열고 시작하기</button>
   </div></div>`; }
  return `<div class="opn h" id="opn" role="dialog" aria-label="AI·에듀테크 활용 인증 심사 안내">
   <div class="opn-stage">
@@ -4532,11 +4553,11 @@ function openingHTML(){
 }
 function playOpening(){
  const o=$('#opn'); if(!o) return; const go=$('#opnGo'); go.disabled=true; SFX.init&&SFX.init();
- o.classList.add('run'); SFX.play('whoosh');
+ o.classList.add('run'); SFX.play('whoosh'); const pb=o.querySelector('.pbox'); if(pb) pb.classList.add('open');
  if(LV==='h') setTimeout(()=>SFX.play('stamp'),150), setTimeout(()=>SFX.play('rise'),900);
  else setTimeout(()=>SFX.play('rise'),700);
- setTimeout(()=>{ SFX.play('sparkle'); o.classList.add('out'); },LV==='h'?2300:1900);
- setTimeout(()=>{ o.remove(); document.body.classList.remove('opn-on'); const b=document.querySelector('.tboard,.cert'); if(b){ b.classList.add('reveal'); } },LV==='h'?2900:2500);
+ setTimeout(()=>{ SFX.play('sparkle'); o.classList.add('out'); },LV==='h'?2300:2400);
+ setTimeout(()=>{ o.remove(); document.body.classList.remove('opn-on'); const b=document.querySelector('.tboard,.cert'); if(b){ b.classList.add('reveal'); } },LV==='h'?2900:3000);
 }
 function initOpening(){
  if(!(LV==='m'||LV==='h')||location.hash==='#teacher') return;
