@@ -206,6 +206,51 @@ body.opn-on{overflow:hidden}
 .cf-n{margin-top:14px!important;font-size:12px!important;color:#8A7A4A!important}
 .cert-h b,.env-paper b{font-family:'Retrosans','Paperlogy',sans-serif!important;font-weight:400!important;letter-spacing:0!important}
 div.pstrip{border:.6mm solid #1E2B4D;border-radius:1.5mm;background:#fff;box-shadow:inset 0 0 0 .7mm #fff,inset 0 0 0 .95mm #C9A24A}.pstrip .ps-top{border-bottom-color:#E8DDBF}.pstrip .ps-row{background:#FBF8F0}
+
+.bs{position:relative;height:calc((var(--h,206px) + 64px)*var(--fit,1));margin:10px -6px 2px;border-radius:12px;background:linear-gradient(#F1F3F8,#E4E8F1);overflow:hidden;box-shadow:inset 0 2px 8px rgba(30,43,77,.12)}
+.bs-row{position:absolute;left:50%;top:calc(50% - 6px);width:0;height:var(--h);margin-top:calc(var(--h)/-2);transform:scale(var(--fit,1));perspective:1600px;perspective-origin:0 50%}
+.bs-plank{position:absolute;left:0;right:0;bottom:0;height:calc(26px*var(--fit,1));background:linear-gradient(#2B3A63,#1E2B4D);border-top:2px solid #C9A24A}
+.bk{position:absolute;top:0;left:0;width:var(--t);height:var(--h);transform-style:preserve-3d;z-index:1;transition:transform .5s cubic-bezier(.16,1,.3,1) .08s}
+.bk.open{z-index:3}
+.bs.still .bk,.bs.still .bk *{transition:none!important}
+.bk-pull{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100% 0;transition:transform .42s cubic-bezier(.16,1,.3,1)}
+.bk.open .bk-pull{transform:translateZ(40px)}
+.bk-turn{position:absolute;top:0;left:0;width:var(--t);height:100%;transform-style:preserve-3d;transform-origin:calc(var(--t)/2) 50% calc(var(--cv)/-2);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.bk.open .bk-turn{transform:translateX(var(--tn)) translateZ(var(--tn)) rotateY(-90deg);transition-delay:.08s}
+.bk-sp,.bk-cv{position:absolute;top:0;left:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--c);color:#fff;overflow:hidden}
+.bk-sp{width:var(--t);border-radius:2px;display:flex;flex-direction:column;align-items:center;padding:10px 0 12px;gap:6px}
+.bk-sp::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.16) 28%,rgba(255,255,255,0) 55%,rgba(0,0,0,.22))}
+.bk-sp::after{content:'';position:absolute;left:0;right:0;top:30px;bottom:30px;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.bk.got .bk-sp::after{border-color:#E8C66A}
+.bk-no{position:relative;font-size:10px;font-weight:700;letter-spacing:.1em;opacity:.85}
+.bk-hx{position:relative;width:16px;height:18px;margin-top:8px}.bk-hx svg{width:100%;height:100%;display:block}
+.bk-sp b{position:relative;writing-mode:vertical-rl;font-size:16px;font-weight:700;letter-spacing:.2em;margin-top:6px}
+.bk.got .bk-sp b{color:#F6DE95;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.bk-sp small{position:relative;margin-top:auto;writing-mode:vertical-rl;font-size:8px;letter-spacing:.18em;opacity:.75}
+.bk-cv{width:var(--cv);transform-origin:0 50%;transform:translateX(var(--t)) rotateY(90deg);border-radius:2px 4px 4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 12px;text-align:center}
+.bk-cv::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.1) 3%,rgba(0,0,0,.12) 5%,rgba(0,0,0,0) 9%);pointer-events:none}
+.bk.got .bk-cv::after{content:'';position:absolute;inset:7px 7px 7px 12px;border:1px solid #E8C66A;border-radius:2px;pointer-events:none}
+.bk-cv small{position:relative;font-size:8.5px;letter-spacing:.08em;opacity:.85}
+.bk-badge{position:relative;width:76px;margin:4px 0}.bk-badge svg{width:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.bk-cv b{position:relative;font-size:19px;font-weight:700}.bk.got .bk-cv b{color:#F6DE95}
+.bk-cv em{position:relative;font-style:normal;font-size:11px;opacity:.9}
+.bk-go{position:relative;margin-top:6px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.95);color:#1E2B4D}
+.bk.got .bk-go{background:#E8C66A;color:#3d2c08}
+.bk-sh{position:absolute;left:0;top:calc(var(--h) - 12px);width:var(--cv);height:28px;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0));opacity:0;transform:translateZ(-2px) scaleX(.6);transition:opacity .42s,transform .42s}
+.bk.open .bk-sh{opacity:1;transform:translateZ(-2px)}
+.bk-hit{position:absolute;top:0;left:0;width:var(--t);height:var(--h);border:0;background:transparent;padding:0;cursor:pointer;transform:translateZ(90px);-webkit-tap-highlight-color:transparent}
+.bk.open .bk-hit{width:var(--cv)}
+.bk:not(.open) .bk-pull:hover{transform:translateY(-6px) translateZ(8px) rotateX(-4deg)}
+.bk.stamp .bk-badge{animation:bkStamp .7s cubic-bezier(.2,1.5,.4,1) .55s both}
+.bk.stamp .bk-cv::after{animation:bkFoil 1s ease .9s both}
+.bk.stamp .bk-sp b{animation:bkGlow 1.2s ease 1s both}
+@keyframes bkStamp{0%{transform:scale(2.4) translateY(-30px);opacity:0}55%{transform:scale(.92);opacity:1}100%{transform:none}}
+@keyframes bkFoil{from{opacity:0;inset:2px 2px 2px 7px}to{opacity:1}}
+@keyframes bkGlow{0%,100%{filter:none}40%{filter:brightness(1.6) drop-shadow(0 0 6px #F6DE95)}}
+.bk-sp b{white-space:nowrap;flex-shrink:0;font-size:15px;letter-spacing:.14em}
+.bk-sp small{white-space:nowrap;min-height:0;overflow:hidden;font-size:7px;letter-spacing:.12em}
+.bk-cv>*{transition:opacity .25s .2s}.bk:not(.open) .bk-cv>*{opacity:0;transition-delay:0s}
+.bs-tip{margin:8px 0 2px;text-align:center;font-size:12px;color:#8A90A8}
 </style>
 <style>
 
@@ -4439,6 +4484,34 @@ function certFlip(mode,gi){
  }
 }
 let CF_LAST=-1;
+
+/* 책장 배치: 닫힌 책은 책등 두께, 열린 책은 표지 너비만큼 자리를 차지 */
+const BS={t:46,cv:150,h:206,gap:4,og:12,open:-1,played:-1};
+function bsLayout(open){
+ const bs=document.getElementById('bs'); if(!bs) return; BS.open=open;
+ const bks=[...bs.querySelectorAll('.bk')]; let x=0; const xs=[];
+ bks.forEach((bk,i)=>{ if(i) x+=(i===open||i-1===open)?BS.og:BS.gap; xs.push(x); x+=i===open?BS.cv:BS.t; });
+ const W=x, avail=bs.clientWidth-8, fit=Math.min(1,avail/(BS.t*5+BS.gap*4+BS.cv+BS.og*2));
+ bs.style.setProperty('--fit',fit);
+ bks.forEach((bk,i)=>{ bk.style.transform=`translateX(${xs[i]-W/2}px)`; bk.classList.toggle('open',i===open); });
+}
+function bsInit(pre){
+ const bs=document.getElementById('bs'); if(!bs) return;
+ bs.style.setProperty('--t',BS.t+'px'); bs.style.setProperty('--cv',BS.cv+'px'); bs.style.setProperty('--h',BS.h+'px'); bs.style.setProperty('--tn',((BS.cv-BS.t)/2)+'px');
+ const nx=nextGi();
+ if(pre>=0&&BS.played!==pre){ BS.played=pre;
+  bsLayout(-1); bs.classList.add('still');
+  setTimeout(()=>{ bs.classList.remove('still'); const bk=bs.querySelectorAll('.bk')[pre]; bk.classList.add('stamp'); bsLayout(pre); SFX.play('whoosh'); },350);
+  setTimeout(()=>SFX.play('stamp'),1000);
+  setTimeout(()=>{ bsLayout(-1); SFX.play('tap'); },2500);
+  if(nx>=0) setTimeout(()=>{ bsLayout(nx); SFX.play('whoosh'); },3200);
+  return; }
+ bs.classList.add('still'); bsLayout(nx); requestAnimationFrame(()=>requestAnimationFrame(()=>bs.classList.remove('still')));
+}
+document.addEventListener('click',e=>{ const h=e.target.closest('[data-book]'); if(!h) return; const i=+h.dataset.book;
+ if(BS.open===i){ if(S.playing) return; SFX.play('tap'); go(i+1); }
+ else { bsLayout(i); SFX.play('whoosh'); } });
+window.addEventListener('resize',()=>{ if(document.getElementById('bs')) bsLayout(BS.open); });
 function boardHTML(pre){
  const n=S.earned.filter(Boolean).length, open=allEarned(), nx=nextGi();
  if(LV==='m'){
@@ -4452,6 +4525,23 @@ function boardHTML(pre){
    <div class="tb-grid">${items}</div>
    <button type="button" class="tb-cta ${open?'open':''}" data-go="sign">${open?'✍️ 칭호 5개 완성! 서약하러 가기':'🔒 칭호 5개를 모으면 서약서가 열려요'}</button></div>`;
  }
+ /* 고등: 인증서 책장 — 책등을 누르면 책이 빠져나와 표지가 돌아오고, 표지를 누르면 그 항목 검증으로 들어가요 */
+ const books=BADGES.map((b,i)=>{ const got=S.earned[i], c=got?b.color:mix(b.color,'#9AA0B4',.62);
+  return `<div class="bk ${got?'got':''}" data-i="${i}" style="--c:${c}">
+   <div class="bk-pull"><i class="bk-sh"></i><div class="bk-turn">
+    <div class="bk-sp"><span class="bk-no">${String(i+1).padStart(2,'0')}</span><span class="bk-hx">${got?'<svg viewBox="0 0 20 22"><path d="M10 1L19 6V16L10 21L1 16V6Z" fill="#E8C66A"/><path d="M6 11l3 3 5-6" fill="none" stroke="#5a4210" stroke-width="2" stroke-linecap="round"/></svg>':''}</span><b>${esc(b.name)}</b><small>${VEN[i]}</small></div>
+    <div class="bk-cv"><small>인증 항목 ${String(i+1).padStart(2,'0')} · ${VEN[i]}</small><span class="bk-badge">${hexCert(i,!got)}</span><b>${esc(b.name)}</b><em>${esc(b.desc)}</em><span class="bk-go">${got?'인증 완료 · 다시 보기':'검증 시작 →'}</span></div>
+   </div></div>
+   <button type="button" class="bk-hit" data-book="${i}" aria-label="${esc(b.name)} ${got?'인증 완료':'인증 전'}"></button></div>`; }).join('');
+ setTimeout(()=>bsInit(pre),0);
+ const d0=new Date();
+ return `<div class="cert"><div class="cert-in">
+  <div class="cert-h"><small>AI·EDUTECH LITERACY CERTIFICATE</small><b>AI·에듀테크 활용 인증서</b><span>${esc(INFO.school)} · ${d0.getFullYear()}학년도</span></div>
+  <div class="cert-p"><span>인증 진행</span><b>${n} / 5</b><i><u style="width:${n*20}%"></u></i></div>
+  <div class="bs" id="bs"><div class="bs-row">${books}</div><i class="bs-plank"></i></div>
+  <p class="bs-tip">책등을 눌러 꺼내고, 표지를 누르면 검증을 시작해요</p>
+  <button type="button" class="cert-cta ${open?'open':''}" data-go="sign">${open?'✍️ 5개 항목 인증 완료 · 서명하고 인증서 발급':'🔒 5개 항목을 모두 인증하면 발급돼요'}</button>
+ </div></div>`;
  const rows=BADGES.map((b,i)=>{ const got=S.earned[i];
   return `<button type="button" class="cr ${got?'got':''} ${i===nx?'next':''} ${i===pre?'just':''}" data-go="${i}" style="--c:${b.color}">
    <span class="cr-b">${devSticker(i,!got)}</span>
