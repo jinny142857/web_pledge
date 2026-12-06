@@ -4459,7 +4459,7 @@ function boardHTML(pre){
     ${i===nx?`<span class="tb-pin">${n?'다음 미션':'여기부터'}</span>`:''}
     <span class="tb-b">${tcard(i,got,i===pre)}</span>
     <b>${got?MTITLE[i]:'???'}</b><small>${esc(b.name)}${got?' · 획득':''}</small></button>`; }).join('');
-  return `<div class="tboard"><div class="tb-head"><span>AI·에듀테크 크루 칭호 앨범</span><b>칭호 ${n} / 5</b></div>
+  return `<div class="tboard"><div class="tb-head"><span>나의 AI·에듀테크 칭호 카드</span><b>칭호 ${n} / 5</b></div>
    <div class="tb-bar"><i style="width:${n*20}%"></i></div>
    <div class="tb-grid">${items}</div>
    <button type="button" class="tb-cta ${open?'open':''}" data-go="sign">${open?'✍️ 칭호 5개 완성! 서약하러 가기':'🔒 칭호 5개를 모으면 서약서가 열려요'}</button></div>`;
@@ -4557,7 +4557,7 @@ function jacketHTML(cls,useEarned,pre=-1){
   <div class="pb-tray"><div class="pb-cards">${cards}</div>
    <div class="pb-lip"><svg viewBox="0 0 292 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H122 A24 22 0 0 0 170 0 H292 V70 A14 14 0 0 1 278 84 H14 A14 14 0 0 1 0 70 Z" fill="#E9ECF8"/></svg><b>TITLE CARDS · ${useEarned?n:0} / 5</b></div>
    <i class="pb-tab"></i></div>
-  <div class="pb-sleeve"><small>${esc(INFO.school)}</small><b>AI·에듀테크 크루</b><em>칭호 카드 앨범 · 5 cards</em><u></u><u></u></div>
+  <div class="pb-sleeve"><small>${esc(INFO.school)}</small><b>AI·에듀테크 칭호 카드</b><em>약속을 지킬 때마다 한 장씩 · 5장</em><u></u><u></u></div>
  </div>`;
 }
 
@@ -4565,11 +4565,11 @@ document.addEventListener('click',e=>{ const p=e.target.closest('.pbox'); if(!p|
 function openingHTML(){
  const lg=INFO.logo||EMBLEM_C||EMBLEM; const logo=lg?`<image href="${lg}" x="-24" y="-24" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`:'';
  if(LV==='m'){ const slots=[[36,33,-6,13],[64,33,6,13],[13,52,-14,10],[87,52,14,10],[50,64,0,13]];
-  return `<div class="opn m" id="opn" role="dialog" aria-label="AI·에듀테크 크루 재킷">
+  return `<div class="opn m" id="opn" role="dialog" aria-label="칭호 카드 앨범">
   <div class="opn-stage">
-   <p class="opn-t">${esc(INFO.school)}<b>AI·에듀테크 크루 칭호 앨범</b></p>
+   <p class="opn-t">${esc(INFO.school)}<b>나의 칭호 카드 앨범</b></p>
    ${jacketHTML("big",false)}
-   <p class="cj-cap">미션을 깰 때마다 <b>칭호 카드</b>가 한 장씩 앨범에 들어와요.<br>5장을 모으면 크루 완성!</p>
+   <p class="cj-cap">미션을 깰 때마다 <b>칭호 카드</b>가 한 장씩 앨범에 들어와요.<br>5장을 모두 모으면 서약서가 열려요!</p>
    <button type="button" class="opn-go" id="opnGo">👆 앨범 열고 시작하기</button>
   </div></div>`; }
  return `<div class="opn h" id="opn" role="dialog" aria-label="AI·에듀테크 활용 인증 심사 안내">
@@ -5189,7 +5189,7 @@ function fakePad(seed){
 }
 function sampleData(){ return {grade:'3',cls:'1',num:'5',name:LV==='e'?'김원광':'김슬기',pname:'이서울',padS:fakePad(7),padP:fakePad(23),guardian:S.guardian}; }
 const SHEET_TH={
- m:{frame:'#1C2552',frame2:'#FFC53A',kicker:'AI·EDUTECH CREW',kc:'#5B6BE0',primary:'#3D4FD1',title:null,band:['#1F2A5E','#141B40'],bandLine:'#3A4690',bandTxt:'칭호 카드 5장을 모두 모았어요!',bandC:'#FFD45A',cards:true,done:'칭호 완성'},
+ m:{frame:'#1C2552',frame2:'#FFC53A',kicker:'AI·EDUTECH TITLE CARDS',kc:'#5B6BE0',primary:'#3D4FD1',title:null,band:['#1F2A5E','#141B40'],bandLine:'#3A4690',bandTxt:'칭호 카드 5장을 모두 모았어요!',bandC:'#FFD45A',cards:true,done:'칭호 완성'},
  h:{frame:'#1E2B4D',frame2:'#C9A24A',kicker:'AI · EDUTECH  LITERACY  CERTIFICATE',kc:'#A8873A',primary:'#1E2B4D',title:'Retrosans',band:['#FFFFFF','#FBF8F0'],bandLine:'#D9C58F',bandTxt:'핵심가치 5개 인증 완료',bandC:'#A8873A',cards:false,done:'인증 완료'}};
 function layoutSheet(ctx,paint,A,k=1,D=liveData()){
   const TH=SHEET_TH[LV]||SHEET_TH.m;
