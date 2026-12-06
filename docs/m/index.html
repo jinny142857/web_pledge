@@ -179,6 +179,19 @@ body.opn-on{overflow:hidden}
 .tboard.reveal .tb:nth-child(5),.cert.reveal .cr:nth-child(5){animation-delay:.32s}
 @keyframes rvIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.opn *{transition:none!important;animation:none!important}}
+
+.cj{position:relative;width:min(340px,82vw);aspect-ratio:1;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.cj-svg{width:100%;height:100%}
+.cj-slot{position:absolute;translate:-50% -50%;aspect-ratio:256/362;transform:rotate(var(--r));opacity:0;animation:jkIn .5s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(.3s + var(--d))}
+.cj-slot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.cj-slot i{display:none}
+@keyframes jkIn{from{opacity:0;transform:rotate(var(--r)) scale(1.8)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+.cj.cjm{width:min(260px,70%);margin:6px auto 4px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.35))}
+.cj.cjm .cj-slot{animation:none;opacity:.35}
+.cj.cjm .cj-slot.on{opacity:1;animation:jkIn .6s cubic-bezier(.2,1.5,.4,1) both}
+.cj-cap{text-align:center;color:#C9D2FF;font-size:14.5px;line-height:1.6}.cj-cap b{color:#fff}
+.opn.m.run .cj{animation:jkWear .9s ease forwards}
+@keyframes jkWear{40%{transform:scale(1.06)}100%{transform:scale(.6) translateY(-40%);opacity:0}}
 </style>
 <style>
 
@@ -4396,7 +4409,7 @@ function boardHTML(pre){
     ${i===nx?`<span class="tb-pin">${n?'다음 미션':'여기부터'}</span>`:''}
     <span class="tb-b">${devSticker(i,!got)}</span>
     <b>${got?MTITLE[i]:'???'}</b><small>${esc(b.name)}${got?' · 획득':''}</small></button>`; }).join('');
-  return `<div class="tboard"><div class="tb-head"><span>AI·에듀테크 크루</span><b>칭호 ${n} / 5</b></div>
+  return `<div class="tboard"><div class="tb-head"><span>AI·에듀테크 크루 재킷</span><b>칭호 ${n} / 5</b></div>${jacketHTML('cjm',true)}
    <div class="tb-bar"><i style="width:${n*20}%"></i></div>
    <div class="tb-grid">${items}</div>
    <button type="button" class="tb-cta ${open?'open':''}" data-go="sign">${open?'✍️ 칭호 5개 완성! 서약하러 가기':'🔒 칭호 5개를 모으면 서약서가 열려요'}</button></div>`;
@@ -4481,24 +4494,30 @@ const MISSIONS_LV={
 if(MISSIONS_LV[LV]){ MISSIONS.splice(0,5,...MISSIONS_LV[LV]); MISSIONS[4].dh='🌱 광합성 실험 · 발표 자료'; }
 
 /* ═══════ 중·고 첫 화면 연출: 중=파우치 열기, 고=인증서 봉투 개봉 ═══════ */
+function jacketHTML(cls,useEarned){ const slots=[[36,33,-6,13],[64,33,6,13],[13,52,-14,10],[87,52,14,10],[50,64,0,13]];
+ return `<div class="cj ${cls}">
+    <svg class="cj-svg" viewBox="0 0 400 400" aria-hidden="true">
+     <defs><linearGradient id="jkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34459A"/><stop offset="1" stop-color="#1E2A66"/></linearGradient>
+      <pattern id="jkt" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 L5 0" stroke="#fff" stroke-opacity=".05" stroke-width="1.2"/></pattern></defs>
+     <path d="M120 60 L160 44 Q200 70 240 44 L280 60 L360 110 L388 300 L332 312 L316 186 L312 370 L88 370 L84 186 L68 312 L12 300 L40 110 Z" fill="url(#jkg)"/>
+     <path d="M120 60 L160 44 Q200 70 240 44 L280 60 L360 110 L388 300 L332 312 L316 186 L312 370 L88 370 L84 186 L68 312 L12 300 L40 110 Z" fill="url(#jkt)"/>
+     <path d="M160 44 Q200 96 240 44 Q226 40 200 66 Q174 40 160 44Z" fill="#C9D2FF"/>
+     <path d="M200 66 L200 370" stroke="#14194A" stroke-width="3"/><path d="M200 66 L200 370" stroke="#AEB7D9" stroke-width="1.5" stroke-dasharray="2 5" transform="translate(5 0)"/>
+     <rect x="88" y="350" width="224" height="20" fill="#5B6BC4"/><rect x="12" y="292" width="56" height="18" rx="4" fill="#5B6BC4" transform="rotate(4 40 300)"/><rect x="332" y="292" width="56" height="18" rx="4" fill="#5B6BC4" transform="rotate(-4 360 300)"/>
+     <text x="200" y="345" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3" fill="#C9D2FF" font-family="Paperlogy,sans-serif">AI·EDUTECH CREW</text>
+    </svg>
+    ${slots.map(([x,y,r,w],k)=>`<span class="cj-slot ${useEarned&&S.earned[k]?'on':''}" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${k*.32}s"><i></i>${devSticker(k,useEarned?!S.earned[k]:true)}</span>`).join('')}
+   </div>`; }
 function openingHTML(){
  const lg=INFO.logo||EMBLEM_C||EMBLEM; const logo=lg?`<image href="${lg}" x="-24" y="-24" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`:'';
- if(LV==='m') return `<div class="opn m" id="opn" role="dialog" aria-label="AI·에듀테크 크루 파우치">
+ if(LV==='m'){ const slots=[[36,33,-6,13],[64,33,6,13],[13,52,-14,10],[87,52,14,10],[50,64,0,13]];
+  return `<div class="opn m" id="opn" role="dialog" aria-label="AI·에듀테크 크루 재킷">
   <div class="opn-stage">
-   <svg class="pouch" viewBox="0 0 320 260" aria-hidden="true">
-    <defs><pattern id="fab" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#26346E"/><path d="M0 6 L6 0" stroke="#2E3E80" stroke-width="1.4"/></pattern>
-     <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <g class="p-body"><rect x="14" y="40" width="292" height="206" rx="34" fill="url(#fab)"/><rect x="14" y="40" width="292" height="206" rx="34" fill="url(#pg)"/>
-     <rect x="24" y="50" width="272" height="186" rx="26" fill="none" stroke="#9FB0FF" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>
-     <g transform="translate(160 150)"><circle r="40" fill="#fff"/><circle r="34" fill="none" stroke="#7B8CFF" stroke-width="3"/>${logo}</g>
-     <text x="160" y="222" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" fill="#C9D2FF" font-family="Paperlogy,sans-serif">AI·EDUTECH CREW</text></g>
-    <g class="p-zip"><rect x="30" y="34" width="260" height="14" rx="7" fill="#1A2350"/><path d="M36 41 H284" stroke="#C9CEDF" stroke-width="3" stroke-dasharray="3 3"/>
-     <g class="p-pull"><rect x="22" y="30" width="16" height="22" rx="5" fill="#E8ECF5"/><rect x="26" y="50" width="8" height="22" rx="4" fill="#B8BFD3"/></g></g>
-    <g class="p-inside" opacity="0">${[0,1,2,3,4].map(k=>`<rect x="${34+k*52}" y="${24-((k%2)*6)}" width="44" height="58" rx="8" fill="#fff" opacity=".9"/>`).join('')}</g>
-   </svg>
-   <p class="opn-t">${esc(INFO.school)}<b>AI·에듀테크 크루 파우치</b></p>
-   <button type="button" class="opn-go" id="opnGo">👆 지퍼 열기</button>
-  </div></div>`;
+   <p class="opn-t">${esc(INFO.school)}<b>AI·에듀테크 크루 재킷</b></p>
+   ${jacketHTML("",false)}
+   <p class="cj-cap">미션을 깰 때마다 칭호 패치가 재킷에 붙어요.<br><b>패치 5개</b>를 모으면 크루 재킷 완성!</p>
+   <button type="button" class="opn-go" id="opnGo">👆 재킷 입고 시작하기</button>
+  </div></div>`; }
  return `<div class="opn h" id="opn" role="dialog" aria-label="AI·에듀테크 활용 인증 심사 안내">
   <div class="opn-stage">
    <div class="env">
