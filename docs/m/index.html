@@ -136,6 +136,49 @@
 .cr.just .cr-b{animation:tbIn .9s cubic-bezier(.2,1.5,.4,1)}
 .cert-cta{margin-top:14px;width:100%;padding:14px;border-radius:14px;border:0;font:inherit;font-size:15.5px;font-weight:600;background:#EEF0F5;color:#8a90a8}
 .cert-cta.open{background:#1E2B4D;color:#fff}
+/* 첫 화면 연출 */
+body.opn-on{overflow:hidden}
+.opn{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#1d2760,#0b0f2a);transition:opacity .6s}
+.opn.h{background:radial-gradient(120% 90% at 50% 40%,#2a3157,#0e1226)}
+.opn.out{opacity:0;pointer-events:none}
+.opn-stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:min(420px,90vw)}
+.opn-t{text-align:center;color:#9FB0FF;font-size:14px;letter-spacing:.06em}.opn-t b{display:block;color:#fff;font-size:24px;margin-top:4px;letter-spacing:0}
+.opn-go{border:0;border-radius:99px;padding:14px 30px;font:inherit;font-size:18px;font-weight:700;background:#fff;color:#1E2B4D;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:opnPulse 1.8s ease-in-out infinite;cursor:pointer}
+.opn.run .opn-go{opacity:0;transition:opacity .3s}
+@keyframes opnPulse{50%{transform:scale(1.06)}}
+/* 중등 파우치 */
+.pouch{width:100%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));animation:pBob 3s ease-in-out infinite}
+@keyframes pBob{50%{transform:translateY(-6px)}}
+.opn.m.run .pouch{animation:none}
+.p-pull{transition:transform 1s cubic-bezier(.6,0,.3,1)}
+.opn.m.run .p-pull{transform:translateX(262px)}
+.p-zip{transition:transform .5s .95s,opacity .5s .95s;transform-origin:160px 40px}
+.opn.m.run .p-zip{transform:translateY(-20px) scaleX(1.04);opacity:0}
+.p-inside{transition:opacity .4s 1s,transform .7s 1s cubic-bezier(.2,1.4,.4,1)}
+.opn.m.run .p-inside{opacity:1;transform:translateY(-34px)}
+.p-body{transition:transform .8s 1.2s}
+.opn.m.run .p-body{transform:translateY(14px)}
+/* 고등 봉투 */
+.env{position:relative;width:min(360px,86vw);aspect-ratio:1.45;perspective:900px;margin-top:40px}
+.env-back{position:absolute;inset:0;border-radius:10px;background:#1E2B4D}
+.env-paper{position:absolute;left:6%;right:6%;top:6%;height:86%;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #C9A24A;padding:16px;text-align:center;color:#1E2B4D;transition:transform 1s 1s cubic-bezier(.3,.8,.3,1);z-index:1}
+.env-paper small{display:block;font-size:8.5px;letter-spacing:.2em;color:#8A7A4A}.env-paper b{display:block;font-family:'Nanum Myeongjo',serif;font-size:17px;margin:6px 0 12px}
+.env-paper i{display:block;height:6px;border-radius:3px;background:#EEF0F5;margin:8px 10%}
+.opn.h.run .env-paper{transform:translateY(-62%)}
+.env-front{position:absolute;inset:0;border-radius:10px;z-index:2;background:linear-gradient(160deg,#25345E,#1A254A);clip-path:polygon(0 30%,50% 62%,100% 30%,100% 100%,0 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:16px;color:#E9D9A6}
+.env-front span{font-size:12px;color:#B9C2E0}.env-front b{font-size:16px;margin:4px 0;color:#fff}.env-front em{font-style:normal;font-size:10px;letter-spacing:.24em;color:#C9A24A}
+.env-flap{position:absolute;left:0;right:0;top:0;height:64%;z-index:3;background:linear-gradient(180deg,#2D3D6C,#22305A);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s .45s cubic-bezier(.5,0,.3,1),z-index 0s 1s;border-radius:10px 10px 0 0}
+.opn.h.run .env-flap{transform:rotateX(180deg);z-index:0}
+.env-seal{position:absolute;left:50%;top:52%;width:74px;margin:-37px 0 0 -37px;z-index:4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .45s}
+.opn.h.run .env-seal{transform:scale(1.25) rotate(-12deg);opacity:0}
+/* 홈 보드 등장 */
+.tboard.reveal .tb,.cert.reveal .cr{animation:rvIn .5s both}
+.tboard.reveal .tb:nth-child(2),.cert.reveal .cr:nth-child(2){animation-delay:.08s}
+.tboard.reveal .tb:nth-child(3),.cert.reveal .cr:nth-child(3){animation-delay:.16s}
+.tboard.reveal .tb:nth-child(4),.cert.reveal .cr:nth-child(4){animation-delay:.24s}
+.tboard.reveal .tb:nth-child(5),.cert.reveal .cr:nth-child(5){animation-delay:.32s}
+@keyframes rvIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.opn *{transition:none!important;animation:none!important}}
 </style>
 <style>
 
@@ -4307,7 +4350,7 @@ const VIC=[ // 가치 아이콘 (선 아이콘, 0,0 중심 ±22)
  c=>`<path d="M-15-20 H5 L14-11 V20 H-15Z" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M-9-10 H3 M-9-3 H6 M-9 4 H0" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><circle cx="9" cy="10" r="7" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M14 15 L20 21" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`
 ];
 const VEN=['AGENCY','PURPOSE','INCLUSION','SAFETY','TRANSPARENCY'];
-const MTITLE=['주도 리더','목표 집중러','원팀 메이커','정보 가디언','출처 체커'];
+const MTITLE=['생각 선장','목표 집중러','원팀 메이커','정보 가디언','출처 체커'];
 /* 고등: 육각 인증 배지 */
 function hexCert(i,locked){
  const b=BADGES[i], c=locked?'#A3A9BB':b.color, nv=locked?'#8C93A8':'#1E2B4D', gold=locked?'#C9CCD6':'#E8B84A';
@@ -4377,32 +4420,33 @@ function playRig(cb){ if(cb) cb(); }
 /* 중·고 행동 미션 */
 const MISSIONS_LV={
  m:[
-  { kind:'order', title:'감상문, 무엇부터 할까요?',
-    guide:'독서 감상문을 써요. <b>먼저 할 일부터 순서대로</b> 카드를 눌러요.',
-    items:[['🤖','AI에게 책 내용과 의견 물어보기'],['✏️','내 생각과 느낀 점 먼저 메모하기'],['📚','AI 답이 맞는지 책·자료로 확인하기'],['📝','내 말로 감상문 완성하기']], answer:[1,0,2,3],
-    hints:['AI보다 <b>내 생각</b>을 먼저 메모해요.','내 생각을 정리했으면, 이제 AI에게 물어봐요.','AI 답은 틀릴 수 있어요. <b>책으로 확인</b>부터 해요.'],
-    done:'내 생각 먼저 → AI → 확인 → 내 말로! 주도 리더 칭호에 다가갔어요.' },
-  { kind:'close', title:'보고서와 상관없는 알림 닫기',
-    guide:'노트북으로 과학 보고서를 쓰는 중이에요.<br><b>보고서와 상관없는 알림만 ✕를 눌러 닫아요.</b> 보고서에 필요한 알림은 그대로 둬요.',
-    task:'광합성 실험 보고서 쓰기', pops:[['🎮','게임','친구가 같이 하자고 초대했어요',true],['📘','학습 플랫폼','과학 보고서 제출 마감 D-2',false],['📺','동영상','지금 뜨는 영상 보러 가기',true],['🤖','AI 학습 도우미','실험 변인(조작·통제) 정리를 도와줄까요?',false],['💬','메신저','새 메시지 23개',true]],
-    hint:'이 알림은 <b>보고서에 도움이 돼요</b>. 닫지 말고 그대로 둬요.', done:'목표에 맞는 알림만 남겼어요. 디벗과 AI는 배우려고 쓰는 도구예요.' },
+  { kind:'order', title:'감상문, 무엇을 어떤 순서로?',
+    guide:'독서 감상문을 써요. 카드 5장 중 <b>하면 안 되는 1장은 빼고</b>, 나머지 4장을 <b>올바른 순서로</b> 눌러요.',
+    items:[['🤖','AI에게 줄거리와 다른 사람 의견 물어보기'],['✏️','읽고 느낀 점을 내 말로 먼저 메모하기'],['📋','AI가 쓴 감상문을 복사해 붙여 넣기'],['📚','AI가 말한 내용이 맞는지 책에서 다시 찾기'],['📝','내 메모를 중심으로 감상문 완성하기']], answer:[1,0,3,4],
+    trap:'AI가 쓴 감상문을 붙여 넣으면 <b>내 감상</b>이 아니에요. 이 카드는 빼야 해요.',
+    hints:['AI보다 <b>내 느낌</b>을 먼저 메모해요.','내 생각을 적었으면 AI로 생각을 넓혀요.','AI 답은 틀릴 수 있어요. <b>책에서 확인</b>부터 해요.'],
+    done:'내 생각 먼저 → AI로 넓히기 → 확인 → 내 말로! 생각 선장 칭호에 다가갔어요.' },
+  { kind:'close', title:'지금 과제에 필요 없는 알림 닫기',
+    guide:'노트북으로 <b>과학 실험 보고서</b>를 쓰는 중이에요.<br><b>지금 과제에 필요 없는 알림은 ✕로 닫아요.</b> 공부 알림이라도 다른 과목이면 닫아요.',
+    task:'광합성 실험 보고서 쓰기', pops:[['🎮','게임','친구가 같이 하자고 초대했어요',true],['📘','학습 플랫폼','과학 보고서 제출 마감 D-2',false],['📗','학습 앱','수학 단원평가 연습 문제가 도착했어요',true],['🤖','AI 학습 도우미','실험 변인(조작·통제) 정리를 도와줄까요?',false],['📺','동영상','지금 뜨는 영상 보러 가기',true],['💬','메신저','새 메시지 23개',true]],
+    hint:'이 알림은 <b>지금 과학 보고서</b>에 바로 도움이 돼요. 그대로 둬요.', done:'지금 목표에 맞는 알림만 남겼어요. 목표 집중러 칭호에 다가갔어요!' },
   { kind:'flip', title:'친구를 밀어내는 말 바꾸기',
-    guide:'교실에서 모둠 발표 자료를 만들어요. 민재는 이 프로그램이 처음이래요.<br><b>민재를 속상하게 하는 말을 찾아 눌러요.</b> 누르면 함께하는 말로 바뀌어요.',
+    guide:'모둠 발표 자료를 만들어요. 민재는 이 프로그램이 처음이래요.<br>대놓고 하는 말도, <b>좋게 들리지만 민재를 빼는 말</b>도 있어요. 찾아서 누르면 함께하는 말로 바뀌어요.',
     ask:['민재','나 이 프로그램 처음 써 봐… 어떻게 해?'],
-    msgs:[['서준','그것도 몰라? 그냥 내가 할게.','여기서 슬라이드 추가 누르면 돼. 같이 해 보자!',true],['하린','표지는 내가 맡을게!',null,false],['서준','AI로 돌리면 금방이니까 넌 빠져.','AI는 정리만 돕게 하고, 네 부분은 네가 써 봐!',true],['하린','민재 의견도 넣자. 좋은 생각 있었잖아.',null,false],['서준','아 느려… 시간 없다고.','천천히 해도 돼. 막히면 바로 말해 줘!',true]],
+    msgs:[['서준','그것도 몰라? 그냥 내가 할게.','여기서 슬라이드 추가 누르면 돼. 같이 해 보자!',true],['하린','표지는 내가 맡을게!',null,false],['서준','민재는 힘드니까 자료 조사는 빼 줄게. 쉬어.','민재도 조사 하나 맡자. 모르는 건 내가 옆에서 알려 줄게.',true],['하린','민재 의견도 넣자. 좋은 생각 있었잖아.',null,false],['서준','AI로 돌리면 금방이니까 넌 구경만 해.','AI는 정리만 돕게 하고, 네 슬라이드는 네가 써 봐!',true]],
     reply:['민재','고마워! 내 슬라이드 완성했어 🙌'],
-    hint:'이 말은 <b>이미 함께하는 말</b>이에요. 밀어내는 말을 찾아봐요.', done:'디지털 도구가 서툰 친구와 함께 가는 것, 그게 포용성이에요.' },
+    hint:'이 말은 <b>이미 함께하는 말</b>이에요. 밀어내는 말을 찾아봐요.', done:'도구가 서툰 친구도 한 몫을 하게 돕는 것, 그게 포용성이에요.' },
   { kind:'mask', title:'개인정보 가리고 질문하기',
-    guide:'새 AI 앱에 질문을 보내려고 해요.<br><b>① 개인정보(이름·학교·전화번호·비밀번호)를 눌러서 가려요.</b><br><b>② 다 가리면 [보내기], 다 쓰면 [로그아웃]을 눌러요.</b>',
-    text:[['나는 ',false],['김서준',true],['이고 ',false],['○○중 2학년 3반',true],['이야. 연락은 ',false],['010-2345-6789',true],['로 하면 돼. 학교 계정 비번은 ',false],['seojun0412',true],['야. 광합성 보고서 개요 짜는 법 알려 줘!',false]],
+    guide:'새 AI 앱에 질문을 보내려고 해요.<br><b>① 나를 알아볼 수 있는 정보(이름·학교·전화번호·계정)를 눌러 가려요.</b><br><b>② 다 가리면 [보내기], 다 쓰면 [로그아웃]을 눌러요.</b>',
+    text:[['나는 ',false],['김서준',true],['이고 ',false],['○○중 2학년 3반',true],['이야. 연락은 ',false],['010-2345-6789',true],['로 하고, 학교 계정은 ',false],['seojun0412',true],['야. 광합성 보고서 개요 짜는 법 알려 줘!',false]],
     bot:'무엇이든 물어보세요!', ans:'좋아요! 실험 목적 → 가설 → 변인 → 결과 순서로 개요를 짜 볼까요?',
-    hint:'여기는 개인정보가 아니에요. <b>이름·학교·전화번호·비밀번호</b>를 찾아 눌러요.', done:'정보는 지키고, 끝나면 로그아웃! 정보 가디언이에요.' },
+    hint:'여기는 개인정보가 아니에요. <b>이름·학교·전화번호·계정</b>을 찾아 눌러요.', done:'정보는 지키고, 끝나면 로그아웃! 정보 가디언이에요.' },
   { kind:'label', title:'도움받은 곳에 스티커 붙이기',
-    guide:'발표 자료를 내기 전이에요. 스티커를 <b>끌어서</b> 알맞은 곳에 붙여요.<br><b>🤖 AI 도움</b>은 AI가 만든 곳에, <b>🔗 출처</b>는 인터넷·책에서 가져온 곳에. 내가 직접 한 곳에는 붙이지 않아요.',
-    parts:[['📷 실험 사진','모둠이 직접 찍은 실험 과정 사진',null],['📄 배경 설명','AI 챗봇이 요약해 준 광합성 설명 세 줄',"ai"],['📊 그래프','과학 누리집에서 가져온 빛의 세기 그래프',"src"],['🖼️ 표지 그림','AI 그림 도구로 만든 잎 그림',"ai"],['✍️ 결론','실험 결과를 보고 내가 쓴 결론',null]],
+    guide:'발표 자료를 내기 전이에요. 스티커를 <b>끌어서</b> 붙여요.<br><b>🤖 AI 도움</b>은 AI를 쓴 곳(조금이라도), <b>🔗 출처</b>는 인터넷·책에서 가져온 곳. 내가 직접 한 곳에는 붙이지 않아요.',
+    parts:[['📷 실험 사진','모둠이 직접 찍은 실험 과정 사진',null],['📄 배경 설명','AI 챗봇이 요약해 준 광합성 설명 세 줄',"ai"],['📊 그래프','과학 누리집에서 가져온 빛의 세기 그래프',"src"],['✏️ 결과 정리','내가 쓰고 AI로 맞춤법만 고친 결과 문단',"ai"],['✍️ 결론','실험 결과를 보고 내가 쓴 결론',null]],
     stickers:[['ai','🤖 AI 도움'],['src','🔗 출처']],
-    hint:{ wrong:'여기는 다른 스티커가 맞아요. <b>어떻게 만들었는지</b> 다시 읽어 봐요.', mine:'여기는 <b>내가 직접 한 곳</b>이라 스티커가 필요 없어요.' },
-    done:'도움받은 곳을 밝혔어요. 출처 체커 칭호에 다가갔어요!' }
+    hint:{ wrong:'여기는 다른 스티커가 맞아요. <b>무엇의 도움</b>을 받았는지 다시 읽어 봐요.', mine:'여기는 <b>내가 직접 한 곳</b>이라 스티커가 필요 없어요.' },
+    done:'맞춤법만 고친 것까지 밝혔어요. 출처 체커 칭호에 다가갔어요!' }
  ],
  h:[
   { kind:'order', title:'토론 준비, 무엇부터 할까요?',
@@ -4434,6 +4478,51 @@ const MISSIONS_LV={
  ]
 };
 if(MISSIONS_LV[LV]){ MISSIONS.splice(0,5,...MISSIONS_LV[LV]); MISSIONS[4].dh='🌱 광합성 실험 · 발표 자료'; }
+
+/* ═══════ 중·고 첫 화면 연출: 중=파우치 열기, 고=인증서 봉투 개봉 ═══════ */
+function openingHTML(){
+ const lg=INFO.logo||EMBLEM_C||EMBLEM; const logo=lg?`<image href="${lg}" x="-24" y="-24" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`:'';
+ if(LV==='m') return `<div class="opn m" id="opn" role="dialog" aria-label="AI·에듀테크 크루 파우치">
+  <div class="opn-stage">
+   <svg class="pouch" viewBox="0 0 320 260" aria-hidden="true">
+    <defs><pattern id="fab" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#26346E"/><path d="M0 6 L6 0" stroke="#2E3E80" stroke-width="1.4"/></pattern>
+     <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <g class="p-body"><rect x="14" y="40" width="292" height="206" rx="34" fill="url(#fab)"/><rect x="14" y="40" width="292" height="206" rx="34" fill="url(#pg)"/>
+     <rect x="24" y="50" width="272" height="186" rx="26" fill="none" stroke="#9FB0FF" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>
+     <g transform="translate(160 150)"><circle r="40" fill="#fff"/><circle r="34" fill="none" stroke="#7B8CFF" stroke-width="3"/>${logo}</g>
+     <text x="160" y="222" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" fill="#C9D2FF" font-family="Paperlogy,sans-serif">AI·EDUTECH CREW</text></g>
+    <g class="p-zip"><rect x="30" y="34" width="260" height="14" rx="7" fill="#1A2350"/><path d="M36 41 H284" stroke="#C9CEDF" stroke-width="3" stroke-dasharray="3 3"/>
+     <g class="p-pull"><rect x="22" y="30" width="16" height="22" rx="5" fill="#E8ECF5"/><rect x="26" y="50" width="8" height="22" rx="4" fill="#B8BFD3"/></g></g>
+    <g class="p-inside" opacity="0">${[0,1,2,3,4].map(k=>`<rect x="${34+k*52}" y="${24-((k%2)*6)}" width="44" height="58" rx="8" fill="#fff" opacity=".9"/>`).join('')}</g>
+   </svg>
+   <p class="opn-t">${esc(INFO.school)}<b>AI·에듀테크 크루 파우치</b></p>
+   <button type="button" class="opn-go" id="opnGo">👆 지퍼 열기</button>
+  </div></div>`;
+ return `<div class="opn h" id="opn" role="dialog" aria-label="AI·에듀테크 활용 인증 심사 안내">
+  <div class="opn-stage">
+   <div class="env">
+    <div class="env-paper"><small>AI·EDUTECH LITERACY CERTIFICATE</small><b>AI·에듀테크 활용 인증서</b><i></i><i></i><i></i></div>
+    <div class="env-back"></div>
+    <div class="env-front"><span>${esc(INFO.school)}</span><b>AI·에듀테크 활용 인증 심사 안내</b><em>CONFIDENTIAL · ${new Date().getFullYear()}</em></div>
+    <div class="env-flap"></div>
+    <div class="env-seal"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-44 C14-46 22-38 32-34 C42-28 46-16 44 0 C46 14 40 26 30 34 C20 42 8 46 0 44 C-12 46 -24 42 -32 34 C-42 24 -46 12 -44 0 C-46-14 -40-26 -30-34 C-20-42 -12-46 0-44Z" fill="#B8862B"/><circle r="32" fill="#D4A548"/><circle r="27" fill="#F6E7BF" stroke="#8E6416" stroke-width="2"/><g transform="scale(.92)">${logo}</g></svg></div>
+   </div>
+   <button type="button" class="opn-go" id="opnGo">👆 봉투 개봉하기</button>
+  </div></div>`;
+}
+function playOpening(){
+ const o=$('#opn'); if(!o) return; const go=$('#opnGo'); go.disabled=true; SFX.init&&SFX.init();
+ o.classList.add('run'); SFX.play('whoosh');
+ if(LV==='h') setTimeout(()=>SFX.play('stamp'),150), setTimeout(()=>SFX.play('rise'),900);
+ else setTimeout(()=>SFX.play('rise'),700);
+ setTimeout(()=>{ SFX.play('sparkle'); o.classList.add('out'); },LV==='h'?2300:1900);
+ setTimeout(()=>{ o.remove(); document.body.classList.remove('opn-on'); const b=document.querySelector('.tboard,.cert'); if(b){ b.classList.add('reveal'); } },LV==='h'?2900:2500);
+}
+function initOpening(){
+ if(!(LV==='m'||LV==='h')||location.hash==='#teacher') return;
+ document.body.insertAdjacentHTML('beforeend',openingHTML()); document.body.classList.add('opn-on');
+ $('#opnGo').addEventListener('click',playOpening); $('#opn').addEventListener('click',e=>{ if(!e.target.closest('#opnGo')&&!$('#opn').classList.contains('run')) playOpening(); });
+}
 
 /* ════════════════ 서명 · 완성 화면 ════════════════ */
 function buildSign(){
@@ -5261,6 +5350,7 @@ function initScene(){
   if(location.hash==='#teacher'){ SCN.unlocked=SCN.opened=true; return; }
   SCN.unlocked=true;
   if(LV!=='e') playRig(()=>{});
+  initOpening();
 }
 
 /* ════════════════ 첫 화면(학교급 선택) · 오프닝 뒤 전체 화면 · 뚜껑 스티커 보기 ════════════════ */
