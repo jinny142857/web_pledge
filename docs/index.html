@@ -369,9 +369,6 @@ body.in .ex-grid .ex:nth-child(2){animation-delay:.68s}body.in .ex-grid .ex:nth-
 /* ── 홈: 눌러 보고 싶게 만드는 움직임 ── */
 .home:not(.go) .fd{animation:fdFloat 3.6s ease-in-out infinite}
 @keyframes fdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.home:not(.go) .fd-cover{animation:fdPeek 5s cubic-bezier(.45,.05,.3,1) infinite 1.2s}
-@keyframes fdPeek{0%,62%,100%{transform:none}72%{transform:perspective(1200px) rotateY(-24deg)}80%{transform:perspective(1200px) rotateY(-8deg)}86%{transform:perspective(1200px) rotateY(-16deg)}94%{transform:none}}
-.home:not(.go) .fd-lid:hover .fd-cover{animation:none;transform:perspective(1200px) rotateY(-20deg);transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
 .home .fd-cover{overflow:hidden}
 .home:not(.go) .fd-cover::after{content:'';position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(220,250,255,.22) 45%,rgba(255,255,255,.35) 50%,rgba(220,250,255,.22) 55%,transparent);transform:skewX(-14deg);animation:fdShine 5s ease-in-out infinite .4s}
@@ -582,7 +579,7 @@ function fdLayout(){
  st.style.height=(top+fh+30)+'px';
 }
 window.addEventListener('resize',fdLayout); fdLayout();
-document.addEventListener('pointermove',e=>{ const st=document.getElementById('fdStage'); if(!st||e.pointerType!=='mouse') return;
+document.addEventListener('pointermove',e=>{ return; const st=document.getElementById('fdStage'); if(!st||e.pointerType!=='mouse') return;
  const r=st.getBoundingClientRect(); const x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)), y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
  st.style.setProperty('--tx',(x*7).toFixed(2)+'deg'); st.style.setProperty('--ty',(-y*6).toFixed(2)+'deg'); st.style.setProperty('--lx',(50+x*40)+'%'); });
 
