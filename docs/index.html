@@ -62,6 +62,13 @@
 .nope{animation:qShake .42s}
 .quiz button:disabled{opacity:1}
 .quiz .qfb{font-size:17px}
+.mz-bot{align-self:flex-start;background:#eef0f8;color:#1b1d2a;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:15.5px;max-width:90%}
+.mz-bot.ans{animation:popIn .35s}
+.mz-inp{background:#fafafa;border:2px solid #d9d4c8;border-radius:14px;padding:12px;font-size:17px;line-height:2}
+.mz-inp .mz-f{flex:none;display:inline;padding:2px 4px;border:0;background:none;border-bottom:2px dotted #9aa0bd;border-radius:4px;font-size:17px}
+.mz-inp .mz-f.plain{border-bottom:0}
+.mz-inp .mz-f.on{background:#1b1d2a;color:#fff;letter-spacing:1px;border-bottom:0}
+.mz-inp .mz-f{padding:0 4px!important;line-height:1.5!important;vertical-align:baseline;margin:2px 0}
 </style>
 <style>
 
@@ -4141,15 +4148,16 @@ const MISSIONS = [
    task:'분수 문제 5개 풀기', pops:[['🎮','게임 앱','새 스테이지가 열렸어요! 지금 해 볼까요?',true],['📘','학습 앱','3번 문제 힌트 보기',false],['📺','동영상 앱','친구들이 보는 영상, 너도 볼래?',true],['💬','메신저','우리 반 단톡방에 새 메시지 12개',true],['🤖','AI 학습 도우미','분수를 피자 그림으로 설명해 줄까요?',false]],
    hint:'이 알림은 <b>공부에 도움이 돼요</b>. 닫지 말고 그대로 둬요.', done:'디벗은 배우려고 쓰는 도구예요. 샛길 알림은 닫았어요!' },
  { kind:'flip', title:'친구를 속상하게 하는 말 바꾸기',
-   guide:'캔바로 모둠 포스터를 만들어요. 지우가 디벗 사용이 어렵대요.<br><b>지우를 속상하게 하는 말을 찾아 눌러요.</b> 누르면 친절한 말로 바뀌어요.',
-   ask:['지우','캔바에서 그림 넣는 법을 모르겠어… 😢'],
+   guide:'교실에서 디벗으로 모둠 포스터를 만들어요. 지우는 디벗 사용이 아직 어려워요.<br><b>지우를 속상하게 하는 말을 찾아 눌러요.</b> 누르면 친절한 말로 바뀌어요.',
+   ask:['지우','그림 넣는 법을 모르겠어… 😢'],
    msgs:[['도윤','그것도 몰라? 😒','여기 ＋ 버튼 눌러 봐! 같이 하자 😊',true],['서윤','나는 제목 다 썼어!',null,false],['하준','그냥 내가 다 할게. 넌 가만히 있어.','네 그림은 네가 넣어 봐. 내가 옆에서 알려 줄게!',true],['민지','우리 같이 하면 금방이야 💪',null,false],['도윤','아 느려… 시간 없는데.','천천히 해도 돼. 지우 생각도 넣자!',true]],
    reply:['지우','고마워! 나도 그림 넣었어! 🎉'],
    hint:'이 말은 <b>이미 친절한 말</b>이에요. 속상하게 하는 말을 찾아봐요.', done:'어려운 친구를 돕고 함께 만드는 것, 그게 포용성이에요.' },
- { kind:'mask', title:'개인정보 가리고 로그아웃',
-   guide:'새 학습 앱에 가입해요.<br><b>① 개인정보(이름·학교·전화번호)를 눌러서 가려요.</b> 닉네임은 괜찮아요.<br><b>② 다 가리면 [가입하기], 다 쓰면 [로그아웃]을 눌러요.</b>',
-   fields:[['닉네임','별빛토끼',false],['이름','김하늘',true],['학교','서울원광초 5학년 2반',true],['전화번호','010-1234-5678',true],['좋아하는 과목','과학',false]],
-   hint:'이건 개인정보가 아니라 괜찮아요. <b>이름·학교·전화번호</b>를 찾아요.', done:'내 정보는 지키고, 다 쓰면 로그아웃! 안전성을 지켰어요.' },
+ { kind:'mask', title:'개인정보 가리고 질문하기',
+   guide:'AI 챗봇에게 질문을 보내려고 해요.<br><b>① 개인정보(이름·학교·전화번호)를 눌러서 가려요.</b><br><b>② 다 가리면 [보내기], 다 쓰면 [로그아웃]을 눌러요.</b>',
+   text:[['안녕! 나는 ',false],['김하늘',true],['이고 ',false],['서울원광초 5학년',true],['이야. 내 번호는 ',false],['010-1234-5678',true],['이야. 분수 나눗셈을 쉽게 설명해 줘!',false]],
+   bot:'안녕! 무엇이 궁금하니?', ans:'좋아! 피자 한 판을 똑같이 나누는 것부터 생각해 볼까? 🍕',
+   hint:'여기는 개인정보가 아니에요. <b>이름·학교·전화번호</b>를 찾아 눌러요.', done:'내 정보는 AI에 넣지 않고, 다 쓰면 로그아웃! 안전성을 지켰어요.' },
  { kind:'label', title:'도움받은 곳에 스티커 붙이기',
    guide:'발표 자료를 내기 전이에요. 아래 스티커를 <b>끌어서</b> 알맞은 곳에 붙여요.<br><b>🤖 AI 도움</b>은 AI가 만든 곳에, <b>🔗 출처</b>는 인터넷에서 가져온 곳에 붙여요. 내가 직접 한 곳에는 붙이지 않아요.',
    parts:[['✍️ 내가 쓴 글','학교 앞에서 은행나무 3그루, 벚나무 5그루를 직접 세어 봤어요.',null,'내가 직접 셌어요'],['🖼️ 은행나무 그림','AI 그림 도구에게 “노란 은행나무 그려 줘”라고 해서 받은 그림',"ai",'AI가 그렸어요'],['📷 벚나무 사진','인터넷에서 찾아 저장한 사진',"src",'인터넷에서 가져왔어요'],['📄 나무가 하는 일','AI 챗봇에게 물어서 받은 설명 두 줄',"ai",'AI가 썼어요']],
@@ -4161,8 +4169,8 @@ function missionHTML(gi){
  const M=MISSIONS[gi]; let body='';
  if(M.kind==='order') body=`<div class="mz-order" data-gi="${gi}">${M.items.map((t,i)=>`<button type="button" class="mz-chip" data-i="${i}"><i></i><span class="e">${t[0]}</span><span>${esc(t[1])}</span></button>`).join('')}</div>`;
  if(M.kind==='close') body=`<div class="mz-screen"><div class="mz-task">📘 지금 할 일: ${esc(M.task)}<div class="mz-bar"><b></b></div></div><div class="mz-pops" data-gi="${gi}">${M.pops.map((p,i)=>`<div class="mz-pop" data-i="${i}" style="--d:${i*.3}s"><span class="ic">${p[0]}</span><span class="tx"><small>${esc(p[1])}</small>${esc(p[2])}</span><button type="button" class="mz-x" aria-label="닫기">✕</button></div>`).join('')}</div></div>`;
- if(M.kind==='flip') body=`<div class="mz-chat" data-gi="${gi}"><div class="mz-room">💬 모둠 포스터 만들기 (4명)</div><div class="mz-msg ask"><b>${esc(M.ask[0])}</b><span>${esc(M.ask[1])}</span></div>${M.msgs.map((m,i)=>`<button type="button" class="mz-msg" data-i="${i}"><b>${esc(m[0])}</b><span class="t">${esc(m[1])}</span>${m[2]?`<span class="t2">${esc(m[2])}</span>`:''}</button>`).join('')}<div class="mz-msg ask reply" hidden><b>${esc(M.reply[0])}</b><span>${esc(M.reply[1])}</span></div></div>`;
- if(M.kind==='mask') body=`<div class="mz-screen"><div class="mz-form" data-gi="${gi}"><div class="mz-app">📗 새 학습 앱 · 회원 가입</div>${M.fields.map((f,i)=>`<div class="mz-row"><label>${esc(f[0])}</label><button type="button" class="mz-f" data-i="${i}">${esc(f[1])}</button></div>`).join('')}<button type="button" class="mz-send" disabled>🔒 개인정보를 먼저 가려요</button><button type="button" class="mz-out" hidden>🚪 로그아웃</button></div></div>`;
+ if(M.kind==='flip') body=`<div class="mz-chat" data-gi="${gi}"><div class="mz-room">🏫 모둠 활동 시간 · 친구들이 하는 말</div><div class="mz-msg ask"><b>${esc(M.ask[0])}</b><span>${esc(M.ask[1])}</span></div>${M.msgs.map((m,i)=>`<button type="button" class="mz-msg" data-i="${i}"><b>${esc(m[0])}</b><span class="t">${esc(m[1])}</span>${m[2]?`<span class="t2">${esc(m[2])}</span>`:''}</button>`).join('')}<div class="mz-msg ask reply" hidden><b>${esc(M.reply[0])}</b><span>${esc(M.reply[1])}</span></div></div>`;
+ if(M.kind==='mask') body=`<div class="mz-screen"><div class="mz-form" data-gi="${gi}"><div class="mz-app">🤖 AI 챗봇</div><div class="mz-bot">${esc(M.bot)}</div><div class="mz-inp">${M.text.map((t,i)=>t[1]?`<button type="button" class="mz-f" data-i="${i}">${esc(t[0])}</button>`:`<button type="button" class="mz-f plain" data-i="${i}">${esc(t[0])}</button>`).join('')}</div><button type="button" class="mz-send" disabled>🔒 개인정보를 먼저 가려요</button><div class="mz-bot ans" hidden>${esc(M.ans)}</div><button type="button" class="mz-out" hidden>🚪 로그아웃</button></div></div>`;
  if(M.kind==='label') body=`<div class="mz-doc" data-gi="${gi}"><div class="mz-dh">🌳 우리 동네 나무 조사 · 발표 자료</div>${M.parts.map((p,i)=>`<div class="mz-part" data-i="${i}"><small>${p[0]}</small><span>${esc(p[1])}</span><em class="mz-lab" hidden></em></div>`).join('')}</div>
   <div class="mz-tray" data-gi="${gi}"><span class="mz-tl">스티커</span>${M.stickers.map(s=>`<button type="button" class="mz-stk ${s[0]}" data-s="${s[0]}">${s[1]}</button>`).join('')}</div>`;
  return `<p class="qq"><span class="qtag">미션</span>${esc(M.title)}</p><p class="mz-guide">${M.guide}</p>${body}<div class="qfb" id="qf${gi}" hidden></div>`;
@@ -4197,11 +4205,11 @@ document.addEventListener('click',e=>{
   if(c===M.msgs.filter(m=>m[3]).length){ mg.parentElement.querySelector('.reply').hidden=false; setTimeout(()=>mzDone(gi),700); } return; }
  const f=e.target.closest('.mz-f'); if(f){ const form=f.closest('.mz-form'), gi=+form.dataset.gi, M=MISSIONS[gi], i=+f.dataset.i;
   if(S.quizPick[gi]>=0||f.classList.contains('on')) return;
-  if(!M.fields[i][2]){ mzHint(gi,M.hint); nope(f); return; }
-  mzOk(gi); f.classList.add('on'); f.textContent='●'.repeat(Math.min(8,f.textContent.length)); SFX.play('tick');
+  if(!M.text[i][1]){ mzHint(gi,M.hint); nope(f); return; }
+  mzOk(gi); f.classList.add('on'); f.textContent='●'.repeat(Math.min(5,f.textContent.length)); SFX.play('tick');
   const c=MZ.masked[gi]=(MZ.masked[gi]||0)+1;
-  if(c===M.fields.filter(t=>t[2]).length){ const s=form.querySelector('.mz-send'); s.disabled=false; s.textContent='✅ 가입하기'; } return; }
- const sd=e.target.closest('.mz-send'); if(sd&&!sd.disabled){ const form=sd.closest('.mz-form'); sd.textContent='🎉 가입 완료! 이제 공부해요'; sd.disabled=true; sd.classList.add('done'); const o=form.querySelector('.mz-out'); o.hidden=false; SFX.play('tick'); return; }
+  if(c===M.text.filter(t=>t[1]).length){ const s=form.querySelector('.mz-send'); s.disabled=false; s.textContent='🚀 보내기'; } return; }
+ const sd=e.target.closest('.mz-send'); if(sd&&!sd.disabled){ const form=sd.closest('.mz-form'); sd.textContent='✅ 보냈어요'; sd.disabled=true; sd.classList.add('done'); form.querySelector('.ans').hidden=false; const o=form.querySelector('.mz-out'); o.hidden=false; SFX.play('tick'); return; }
  const out=e.target.closest('.mz-out'); if(out&&!out.disabled){ out.textContent='✅ 로그아웃했어요'; mzDone(+out.closest('.mz-form').dataset.gi); return; }
  // 스티커: 탭해서 고른 뒤 붙일 곳 탭 (드래그와 함께 지원)
  const st=e.target.closest('.mz-stk'); if(st&&!st.disabled){ document.querySelectorAll('.mz-stk').forEach(b=>b.classList.toggle('sel',b===st&&!b.classList.contains('sel'))); MZ.pick=st.classList.contains('sel')?st.dataset.s:null; return; }
