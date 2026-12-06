@@ -4140,12 +4140,12 @@ document.addEventListener('click',e=>{
 const MISSIONS = [
  { kind:'order', title:'숙제, 무엇부터 할까요?',
    guide:'디벗으로 <b>‘우리 동네 나무 조사’</b> 숙제를 해요.<br><b>먼저 할 일부터 순서대로</b> 카드를 눌러요.',
-   items:[['🤖','AI에게 물어보기'],['✏️','공책에 내 생각 먼저 쓰기'],['📚','AI 답이 맞는지 책으로 확인하기'],['📝','내 말로 정리해서 내기']], answer:[1,0,2,3],
-   hints:['AI보다 <b>내 생각</b>을 먼저 써요.','내 생각을 썼으면, 이제 AI에게 물어봐요.','AI 답은 틀릴 수도 있어요. <b>책으로 확인</b>부터 해요.'],
-   done:'내 생각 먼저 → AI → 확인 → 내 말로! 배움의 주인은 나예요.' },
+   items:[['🔎','디벗으로 검색해 보기'],['✏️','공책에 내 생각 먼저 쓰기'],['📚','찾은 내용이 맞는지 책으로 확인하기'],['📝','내 말로 정리해서 내기']], answer:[1,0,2,3],
+   hints:['검색보다 <b>내 생각</b>을 먼저 써요.','내 생각을 썼으면, 이제 디벗으로 찾아봐요.','인터넷 정보는 틀릴 수도 있어요. <b>책으로 확인</b>부터 해요.'],
+   done:'내 생각 먼저 → 찾아보기 → 확인 → 내 말로! 배움의 주인은 나예요.' },
  { kind:'close', title:'공부와 상관없는 알림 닫기',
    guide:'수학 시간, 디벗에 알림이 왔어요.<br><b>공부와 상관없는 알림만 ✕를 눌러 닫아요.</b> 공부에 도움 되는 알림은 그대로 둬요.',
-   task:'분수 문제 5개 풀기', pops:[['🎮','게임 앱','새 스테이지가 열렸어요! 지금 해 볼까요?',true],['📘','학습 앱','3번 문제 힌트 보기',false],['📺','동영상 앱','친구들이 보는 영상, 너도 볼래?',true],['💬','메신저','우리 반 단톡방에 새 메시지 12개',true],['🤖','AI 학습 도우미','분수를 피자 그림으로 설명해 줄까요?',false]],
+   task:'분수 문제 5개 풀기', pops:[['🎮','게임 앱','새 스테이지가 열렸어요! 지금 해 볼까요?',true],['📘','학습 앱','3번 문제 힌트 보기',false],['📺','동영상 앱','친구들이 보는 영상, 너도 볼래?',true],['💬','메신저','우리 반 단톡방에 새 메시지 12개',true],['📗','학습 앱','분수 연습 문제 1개 더 풀어 볼까요?',false]],
    hint:'이 알림은 <b>공부에 도움이 돼요</b>. 닫지 말고 그대로 둬요.', done:'디벗은 배우려고 쓰는 도구예요. 샛길 알림은 닫았어요!' },
  { kind:'flip', title:'친구를 속상하게 하는 말 바꾸기',
    guide:'교실에서 디벗으로 모둠 포스터를 만들어요. 지우는 디벗 사용이 아직 어려워요.<br><b>지우를 속상하게 하는 말을 찾아 눌러요.</b> 누르면 친절한 말로 바뀌어요.',
@@ -4154,23 +4154,23 @@ const MISSIONS = [
    reply:['지우','고마워! 나도 그림 넣었어! 🎉'],
    hint:'이 말은 <b>이미 친절한 말</b>이에요. 속상하게 하는 말을 찾아봐요.', done:'어려운 친구를 돕고 함께 만드는 것, 그게 포용성이에요.' },
  { kind:'mask', title:'개인정보 가리고 질문하기',
-   guide:'AI 챗봇에게 질문을 보내려고 해요.<br><b>① 개인정보(이름·학교·전화번호)를 눌러서 가려요.</b><br><b>② 다 가리면 [보내기], 다 쓰면 [로그아웃]을 눌러요.</b>',
+   guide:'학습 앱 챗봇에게 질문을 보내려고 해요.<br><b>① 개인정보(이름·학교·전화번호)를 눌러서 가려요.</b><br><b>② 다 가리면 [보내기], 다 쓰면 [로그아웃]을 눌러요.</b>',
    text:[['안녕! 나는 ',false],['김하늘',true],['이고 ',false],['서울원광초 5학년',true],['이야. 내 번호는 ',false],['010-1234-5678',true],['이야. 분수 나눗셈을 쉽게 설명해 줘!',false]],
    bot:'안녕! 무엇이 궁금하니?', ans:'좋아! 피자 한 판을 똑같이 나누는 것부터 생각해 볼까? 🍕',
-   hint:'여기는 개인정보가 아니에요. <b>이름·학교·전화번호</b>를 찾아 눌러요.', done:'내 정보는 AI에 넣지 않고, 다 쓰면 로그아웃! 안전성을 지켰어요.' },
- { kind:'label', title:'도움받은 곳에 스티커 붙이기',
-   guide:'발표 자료를 내기 전이에요. 아래 스티커를 <b>끌어서</b> 알맞은 곳에 붙여요.<br><b>🤖 AI 도움</b>은 AI가 만든 곳에, <b>🔗 출처</b>는 인터넷에서 가져온 곳에 붙여요. 내가 직접 한 곳에는 붙이지 않아요.',
-   parts:[['✍️ 내가 쓴 글','학교 앞에서 은행나무 3그루, 벚나무 5그루를 직접 세어 봤어요.',null,'내가 직접 셌어요'],['🖼️ 은행나무 그림','AI 그림 도구에게 “노란 은행나무 그려 줘”라고 해서 받은 그림',"ai",'AI가 그렸어요'],['📷 벚나무 사진','인터넷에서 찾아 저장한 사진',"src",'인터넷에서 가져왔어요'],['📄 나무가 하는 일','AI 챗봇에게 물어서 받은 설명 두 줄',"ai",'AI가 썼어요']],
-   stickers:[['ai','🤖 AI 도움'],['src','🔗 출처']],
-   hint:{ wrong:'여기는 다른 스티커가 맞아요. 이 부분은 <b>어떻게 만들었는지</b> 다시 읽어 봐요.', mine:'여기는 <b>내가 직접 한 곳</b>이라 스티커가 필요 없어요.' },
-   done:'도움받은 곳을 밝히면 내 자료가 더 믿음직해요.' }
+   hint:'여기는 개인정보가 아니에요. <b>이름·학교·전화번호</b>를 찾아 눌러요.', done:'내 정보는 함부로 쓰지 않고, 다 쓰면 로그아웃! 안전성을 지켰어요.' },
+ { kind:'label', title:'가져온 곳에 출처 스티커 붙이기',
+   guide:'발표 자료를 내기 전이에요. <b>🔗 출처</b> 스티커를 <b>끌어서</b>, 인터넷이나 책에서 <b>가져온 곳</b>에 붙여요.<br>내가 직접 한 곳에는 붙이지 않아요.',
+   parts:[['✍️ 내가 쓴 글','학교 앞에서 은행나무 3그루, 벚나무 5그루를 직접 세어 봤어요.',null],['📷 벚나무 사진','인터넷에서 찾아 저장한 사진',"src"],['📖 나무가 하는 일','도서관 책 「나무야 고마워」에서 옮겨 적은 두 줄',"src"],['🖍️ 은행나무 그림','내가 색연필로 직접 그린 그림',null]],
+   stickers:[['src','🔗 출처']],
+   hint:{ wrong:'다시 읽어 봐요.', mine:'여기는 <b>내가 직접 한 곳</b>이라 스티커가 필요 없어요.' },
+   done:'가져온 곳을 밝히면 내 자료가 더 믿음직해요.' }
 ];
 function missionHTML(gi){
  const M=MISSIONS[gi]; let body='';
  if(M.kind==='order') body=`<div class="mz-order" data-gi="${gi}">${M.items.map((t,i)=>`<button type="button" class="mz-chip" data-i="${i}"><i></i><span class="e">${t[0]}</span><span>${esc(t[1])}</span></button>`).join('')}</div>`;
  if(M.kind==='close') body=`<div class="mz-screen"><div class="mz-task">📘 지금 할 일: ${esc(M.task)}<div class="mz-bar"><b></b></div></div><div class="mz-pops" data-gi="${gi}">${M.pops.map((p,i)=>`<div class="mz-pop" data-i="${i}" style="--d:${i*.3}s"><span class="ic">${p[0]}</span><span class="tx"><small>${esc(p[1])}</small>${esc(p[2])}</span><button type="button" class="mz-x" aria-label="닫기">✕</button></div>`).join('')}</div></div>`;
  if(M.kind==='flip') body=`<div class="mz-chat" data-gi="${gi}"><div class="mz-room">🏫 모둠 활동 시간 · 친구들이 하는 말</div><div class="mz-msg ask"><b>${esc(M.ask[0])}</b><span>${esc(M.ask[1])}</span></div>${M.msgs.map((m,i)=>`<button type="button" class="mz-msg" data-i="${i}"><b>${esc(m[0])}</b><span class="t">${esc(m[1])}</span>${m[2]?`<span class="t2">${esc(m[2])}</span>`:''}</button>`).join('')}<div class="mz-msg ask reply" hidden><b>${esc(M.reply[0])}</b><span>${esc(M.reply[1])}</span></div></div>`;
- if(M.kind==='mask') body=`<div class="mz-screen"><div class="mz-form" data-gi="${gi}"><div class="mz-app">🤖 AI 챗봇</div><div class="mz-bot">${esc(M.bot)}</div><div class="mz-inp">${M.text.map((t,i)=>t[1]?`<button type="button" class="mz-f" data-i="${i}">${esc(t[0])}</button>`:`<button type="button" class="mz-f plain" data-i="${i}">${esc(t[0])}</button>`).join('')}</div><button type="button" class="mz-send" disabled>🔒 개인정보를 먼저 가려요</button><div class="mz-bot ans" hidden>${esc(M.ans)}</div><button type="button" class="mz-out" hidden>🚪 로그아웃</button></div></div>`;
+ if(M.kind==='mask') body=`<div class="mz-screen"><div class="mz-form" data-gi="${gi}"><div class="mz-app">💬 학습 앱 · 질문하기</div><div class="mz-bot">${esc(M.bot)}</div><div class="mz-inp">${M.text.map((t,i)=>t[1]?`<button type="button" class="mz-f" data-i="${i}">${esc(t[0])}</button>`:`<button type="button" class="mz-f plain" data-i="${i}">${esc(t[0])}</button>`).join('')}</div><button type="button" class="mz-send" disabled>🔒 개인정보를 먼저 가려요</button><div class="mz-bot ans" hidden>${esc(M.ans)}</div><button type="button" class="mz-out" hidden>🚪 로그아웃</button></div></div>`;
  if(M.kind==='label') body=`<div class="mz-doc" data-gi="${gi}"><div class="mz-dh">🌳 우리 동네 나무 조사 · 발표 자료</div>${M.parts.map((p,i)=>`<div class="mz-part" data-i="${i}"><small>${p[0]}</small><span>${esc(p[1])}</span><em class="mz-lab" hidden></em></div>`).join('')}</div>
   <div class="mz-tray" data-gi="${gi}"><span class="mz-tl">스티커</span>${M.stickers.map(s=>`<button type="button" class="mz-stk ${s[0]}" data-s="${s[0]}">${s[1]}</button>`).join('')}</div>`;
  return `<p class="qq"><span class="qtag">미션</span>${esc(M.title)}</p><p class="mz-guide">${M.guide}</p>${body}<div class="qfb" id="qf${gi}" hidden></div>`;
