@@ -301,6 +301,46 @@ main{padding-bottom:30px}
 @media (max-width:520px){.live{padding:8px}.phone{border-radius:20px;padding:4px}.phone iframe{border-radius:16px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
 
+/* ── 표지 → 안내 진입 ── */
+.nav{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+body.cover .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
+body.cover main,body.cover .foot{display:none}
+body.cover .hero{min-height:calc(100% - 0px);padding-top:80px}
+body:not(.cover) .fd-tip{display:none}
+body:not(.cover) #enterBtn{display:none}
+body.cover .btn.after{display:none}
+.fd-tip{margin:6px 0 0;text-align:center;font-size:15px;font-weight:700;color:#BFE6EC;animation:tipB 1.6s ease-in-out infinite}
+@keyframes tipB{50%{transform:translateY(-4px);opacity:.7}}
+#fdLid,#fdBase{cursor:pointer}
+.ex-grid.fly .ex{animation:exIn .8s cubic-bezier(.25,1.35,.45,1) both}
+.ex-grid.fly .ex:nth-child(2){animation-delay:.14s}.ex-grid.fly .ex:nth-child(3){animation-delay:.28s}
+@keyframes exIn{0%{opacity:0;transform:translateY(-140px) scale(.6) rotate(var(--r,-6deg))}60%{opacity:1}100%{opacity:1;transform:none}}
+.ex.e{--r:-8deg}.ex.m{--r:3deg}.ex.h{--r:9deg}
+
+/* ── 산출물 카드: 글래스모피즘 + 입체감 ── */
+#examples{position:relative}
+.ex-grid{position:relative;perspective:1400px}
+.ex-grid::before{content:'';position:absolute;inset:-40px -20px;z-index:0;pointer-events:none;filter:blur(60px);opacity:.75;
+  background:radial-gradient(28% 50% at 15% 45%,rgba(46,158,98,.55),transparent 70%),radial-gradient(28% 50% at 50% 55%,rgba(123,92,224,.6),transparent 70%),radial-gradient(28% 50% at 85% 45%,rgba(47,127,208,.6),transparent 70%)}
+.ex{position:relative;z-index:1;padding:12px;color:#fff;border-radius:26px;
+  background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 40px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.25);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.ex:hover{transform:translateY(-8px)}
+.ex::after{content:'';position:absolute;left:18%;right:18%;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.9}
+.ex-shot{height:300px;border-radius:18px;border:1px solid rgba(255,255,255,.28)!important;border-bottom:1px solid rgba(255,255,255,.28)!important;
+  box-shadow:0 22px 34px -14px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.05);transform:perspective(900px) rotateX(5deg);transform-origin:50% 100%;transition:transform .5s}
+.ex:hover .ex-shot{transform:none}
+.ex-shot img{object-position:50% 62%}
+.ex-shot::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(5,8,30,.45));pointer-events:none}
+.ex-body{padding:18px 8px 6px}
+.ex h3{color:#fff}
+.ex th{color:#A9B1D6;border-top-color:rgba(255,255,255,.12)}
+.ex td{color:#fff;border-top-color:rgba(255,255,255,.12)}
+.ex .btn.main{box-shadow:0 10px 24px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.35)}
+@media (max-width:900px){.ex-shot{transform:none;border-right:1px solid rgba(255,255,255,.28)!important}}
+
 </style></head><body>
 <div class="wrap" id="wrap">
 <nav class="nav" id="nav">
@@ -320,8 +360,8 @@ main{padding-bottom:30px}
     <h1>손끝으로 맺는<br>AI·에듀테크 약속</h1>
     <p class="desc">서울특별시교육청 <b>「AI·에듀테크 공교육 도입 및 활용 가이드라인」</b>을 바탕으로, 우리 학교 학생이 AI·에듀테크 활용 규칙을 스스로 약속하는 <b>웹 서약서</b>를 만들어요. 그 과정에서 <b>교육용 4컷 만화</b>와 <b>우리 학교만의 스티커·배지</b>를 직접 디자인해요.</p>
     <div class="cta">
-      <a class="btn main" href="#examples" data-to="examples">산출물 예시 보기</a>
-      <a class="btn" href="#flow" data-to="flow">150분 과정 보기</a>
+      <button type="button" class="btn main" id="enterBtn">서류철 열고 연수 안내 보기</button>
+      <a class="btn after" href="#flow" data-to="flow">150분 과정 보기</a>
     </div>
     <ul class="meta"><li><b>대상</b>초·중·고 교사</li><li><b>계정</b>구글 계정(senedu)</li><li><b>산출물</b>웹 서약서 · 만화 · 스티커·배지</li></ul>
   </div>
@@ -342,6 +382,7 @@ main{padding-bottom:30px}
         </div>
         <svg class="fd-bclip" viewBox="0 0 120 64" aria-hidden="true"><path d="M80 15C60 19 46 27 31 23.5a9 9 0 1 0 0 17C46 37 60 45 80 49" fill="none" stroke="#C9D6DA" stroke-width="2.8" stroke-linecap="round"/><path d="M76 5h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H76z" fill="#14181A"/><rect x="86" y="5" width="8" height="54" fill="#fff" opacity=".18"/></svg>
       </div>
+      <p class="fd-tip">👆 서류철을 눌러 열어 보세요</p>
     </div>
   </div>
 </header>
@@ -349,7 +390,7 @@ main{padding-bottom:30px}
 <main>
   <section class="sec" id="examples">
     <div class="sh"><span class="no">1</span><div><h2>최종 산출물 예시</h2><p>학교급마다 완성된 웹 서약서예요. <b>자세히 살펴보기</b>를 누르면 실제 서약서가 열려요.</p></div></div>
-    <div class="ex-grid">
+    <div class="ex-grid" id="exGrid">
       <article class="ex e"><button type="button" class="ex-shot" data-live="e" aria-label="초등 서약서 자세히 살펴보기"><img src="guide/img/sh_e0.webp" alt=""></button>
         <div class="ex-body"><span class="lvtag">초등학교</span><h3>스티커 여권 서약서</h3>
           <table><tr><th>만화</th><td>3D 클레이 4컷</td></tr><tr><th>미션</th><td>행동 미션 (직접 해 보기)</td></tr><tr><th>보상</th><td>핵심가치 스티커 5종</td></tr><tr><th>마지막</th><td>약속 인증서 (A4)</td></tr></table>
@@ -474,7 +515,7 @@ document.addEventListener('click',e=>{
  if(sh){ const K=KIND.find(k=>k.k===sh.closest('.gfo').dataset.k); LB.list=K.files(LV); LB.i=+sh.dataset.i; lbShow(); document.getElementById('lb').hidden=false; return; }
  if(e.target.closest('.lb-x')||e.target.id==='lb'){ document.getElementById('lb').hidden=true; return; }
  const nv=e.target.closest('.lb-nav'); if(nv){ LB.i=(LB.i+(nv.classList.contains('next')?1:-1)+LB.list.length)%LB.list.length; lbShow(); return; }
- if(e.target.closest('#fdLid,#fdBase')){ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6,behavior:'smooth'}); return; }
+ if(e.target.closest('#fdLid,#fdBase,#enterBtn')){ enterGuide(); return; }
  if(!e.target.closest('.gfo')) document.querySelectorAll('.gfo.open').forEach(x=>x.classList.remove('open'));
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getElementById('lb').hidden=true; if(!document.getElementById('live').hidden) closeLive(); }
@@ -507,5 +548,19 @@ window.addEventListener('resize',fdLayout); fdLayout();
 document.addEventListener('pointermove',e=>{ const st=document.getElementById('fdStage'); if(!st||e.pointerType!=='mouse') return;
  const r=st.getBoundingClientRect(); const x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)), y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
  st.style.setProperty('--tx',(x*7).toFixed(2)+'deg'); st.style.setProperty('--ty',(-y*6).toFixed(2)+'deg'); st.style.setProperty('--lx',(50+x*40)+'%'); });
+
+/* 표지: 서류철을 누르면 열리면서 산출물 카드가 튀어나와요 */
+document.body.classList.add('cover');
+let ENTERED=false;
+function enterGuide(){
+ const fd=document.getElementById('fd');
+ if(ENTERED){ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6,behavior:'smooth'}); return; }
+ ENTERED=true; fd.classList.add('s1'); setTimeout(()=>fd.classList.add('s2'),220);
+ setTimeout(()=>{ document.body.classList.remove('cover'); const g=document.getElementById('exGrid'); g.classList.remove('fly');
+  requestAnimationFrame(()=>{ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6,behavior:'smooth'});
+   setTimeout(()=>g.classList.add('fly'),250); }); },850);
+ setTimeout(()=>{ fd.classList.remove('s2'); setTimeout(()=>fd.classList.remove('s1'),700); },2600);
+}
+if(location.hash&&location.hash.length>1){ document.body.classList.remove('cover'); ENTERED=true; }
 
 </script></body></html>
