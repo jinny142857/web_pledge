@@ -301,22 +301,6 @@ main{padding-bottom:30px}
 @media (max-width:520px){.live{padding:8px}.phone{border-radius:20px;padding:4px}.phone iframe{border-radius:16px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
 
-/* ── 표지 → 안내 진입 ── */
-.nav{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
-body.cover .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
-body.cover main,body.cover .foot{display:none}
-body.cover .hero{min-height:calc(100% - 0px);padding-top:80px}
-body:not(.cover) .fd-tip{display:none}
-body:not(.cover) #enterBtn{display:none}
-body.cover .btn.after{display:none}
-.fd-tip{margin:6px 0 0;text-align:center;font-size:15px;font-weight:700;color:#BFE6EC;animation:tipB 1.6s ease-in-out infinite}
-@keyframes tipB{50%{transform:translateY(-4px);opacity:.7}}
-#fdLid,#fdBase{cursor:pointer}
-.ex-grid.fly .ex{animation:exIn .8s cubic-bezier(.25,1.35,.45,1) both}
-.ex-grid.fly .ex:nth-child(2){animation-delay:.14s}.ex-grid.fly .ex:nth-child(3){animation-delay:.28s}
-@keyframes exIn{0%{opacity:0;transform:translateY(-140px) scale(.6) rotate(var(--r,-6deg))}60%{opacity:1}100%{opacity:1;transform:none}}
-.ex.e{--r:-8deg}.ex.m{--r:3deg}.ex.h{--r:9deg}
-
 /* ── 산출물 카드: 글래스모피즘 + 입체감 ── */
 #examples{position:relative}
 .ex-grid{position:relative;perspective:1400px}
@@ -341,7 +325,68 @@ body.cover .btn.after{display:none}
 .ex .btn.main{box-shadow:0 10px 24px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.35)}
 @media (max-width:900px){.ex-shot{transform:none;border-right:1px solid rgba(255,255,255,.28)!important}}
 
+/* ── 홈(표지) ── */
+.home{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.4vh,34px);padding:24px;
+  background:radial-gradient(50% 40% at 50% 62%,rgba(70,170,190,.16),transparent 70%),linear-gradient(180deg,#0B1338,#090D27);
+  transition:opacity .55s ease,visibility 0s .55s}
+.home-txt{text-align:center;transition:opacity .45s,transform .6s cubic-bezier(.6,0,.3,1)}
+.home-k{margin:0;font-size:13px;font-weight:600;letter-spacing:.32em;color:#8FA2D8}
+.home h1{margin:14px 0 0;font-size:clamp(26px,4.2vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.01em;color:#F2F4FF}
+.home-fd{width:min(380px,82vw);background:none!important;min-height:0!important;display:block!important}
+.home-fd .fd{margin:0}
+.home .fd-stage{transform-origin:50% 52%;transition:transform 1.05s cubic-bezier(.7,0,.25,1)}
+.home .fd-paper{transition:opacity .35s}
+.home-open{font:inherit;font-size:14px;font-weight:600;letter-spacing:.2em;color:#C9D6F2;background:none;border:0;cursor:pointer;padding:10px 4px;display:flex;align-items:center;gap:14px;transition:opacity .3s}
+.home-open::before,.home-open::after{content:'';width:34px;height:1px;background:rgba(201,214,242,.45)}
+.home-open:hover{color:#fff}
+.home.go .home-open{opacity:0}
+.home.go .fd-bclip{opacity:0}
+.home.zoom .home-txt{opacity:0;transform:translateY(-30px)}
+.home.zoom .fd-paper,.home.zoom .fd-lid,.home.zoom .fd-tab{opacity:0!important;transition:opacity .3s}
+.home.zoom .fd-stage{transform:scale(var(--zs,7))}
+.home .fd-back{transition:background .9s,box-shadow .9s}
+.home.zoom .fd-back{background:#0B1236;box-shadow:none}
+.home.out{opacity:0;visibility:hidden}
+.home.gone{display:none}
+/* 안내 페이지 등장 */
+.wrap{opacity:0;transition:opacity .6s ease .1s}
+body.in .wrap{opacity:1}
+.nav{transform:translateY(-100%);transition:transform .7s cubic-bezier(.2,.8,.2,1) .25s}
+body.in .nav{transform:none}
+.intro>*{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+body.in .intro>*{opacity:1;transform:none}
+body.in .intro>*:nth-child(2){transition-delay:.38s}body.in .intro>*:nth-child(3){transition-delay:.46s}body.in .intro>*:nth-child(4){transition-delay:.54s}body.in .intro>*:nth-child(1){transition-delay:.3s}
+.ex-grid .ex{opacity:0}
+body.in .ex-grid .ex{animation:exIn .9s cubic-bezier(.25,1.25,.45,1) both .55s}
+body.in .ex-grid .ex:nth-child(2){animation-delay:.68s}body.in .ex-grid .ex:nth-child(3){animation-delay:.81s}
+@keyframes exIn{0%{opacity:0;transform:translateY(60px) scale(.92)}100%{opacity:1;transform:none}}
+/* 안내 페이지 머리 */
+.intro{max-width:1120px;margin:0 auto;padding:54px 22px 0}
+.intro h1{margin:16px 0 0;font-size:clamp(30px,4.6vw,46px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.intro .desc{max-width:820px}
+#examples{padding-top:50px}
+
 </style></head><body>
+<div class="home" id="home">
+  <div class="home-txt"><p class="home-k">AI·에듀테크 활용 가이드라인 디자인 연수</p><h1>손끝으로 맺는<br>AI·에듀테크 약속</h1></div>
+  <div class="landing home-fd"><div class="fd" id="fd">
+      <div class="fd-stage" id="fdStage">
+        <div class="fd-base" id="fdBase"><div class="fd-back"></div><div class="fd-tab"></div><div class="fd-paper a"></div><div class="fd-paper b"></div><div class="fd-paper c"></div></div>
+        <div class="fd-lid" id="fdLid">
+          <div class="fd-cover"><div class="fd-sheen"></div>
+            <div class="fd-face">
+              <span class="fd-label"><small>학기 초</small><b>학생 제출용</b></span>
+              <div class="fd-head"><small>SEOUL · AI·EDUTECH</small><h2>AI·에듀테크<br>활용 웹 서약서</h2><p>초등학교 · 중학교 · 고등학교</p></div>
+              <div class="fd-foot"><p>종이 대신, 웹으로</p><svg class="fd-mark" viewBox="0 0 300 84" aria-hidden="true"><defs><linearGradient id="fdChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9FC3CB"/><stop offset=".58" stop-color="#F4FDFF"/><stop offset="1" stop-color="#7FA3AD"/></linearGradient></defs><text x="150" y="62" text-anchor="middle" font-family="Paperlogy,sans-serif" font-weight="800" font-style="italic" font-size="60" letter-spacing="4" fill="none" stroke="url(#fdChrome)" stroke-width="2">WEB</text></svg></div>
+            </div>
+            <svg class="fd-pclip" viewBox="0 0 24 94" aria-hidden="true"><path d="M9 26V72a4.5 4.5 0 0 0 9 0V12a8 8 0 0 0-16 0V80a10 10 0 0 0 20 0V30" fill="none" stroke="#DDE9EC" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="fd-spine"></div>
+        </div>
+        <svg class="fd-bclip" viewBox="0 0 120 64" aria-hidden="true"><path d="M80 15C60 19 46 27 31 23.5a9 9 0 1 0 0 17C46 37 60 45 80 49" fill="none" stroke="#C9D6DA" stroke-width="2.8" stroke-linecap="round"/><path d="M76 5h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H76z" fill="#14181A"/><rect x="86" y="5" width="8" height="54" fill="#fff" opacity=".18"/></svg>
+      </div></div></div>
+  <button type="button" class="home-open" id="enterBtn"><span>서류철 열기</span></button>
+</div>
 <div class="wrap" id="wrap">
 <nav class="nav" id="nav">
   <a class="brand" href="#intro" data-to="intro"><i></i>손끝으로 맺는 AI·에듀테크 약속</a>
@@ -354,37 +399,11 @@ body.cover .btn.after{display:none}
   </div>
 </nav>
 
-<header class="hero" id="intro">
-  <div class="hero-txt">
-    <span class="pill">2026 AI·에듀테크 디자인 연수 · 3차시 150분</span>
-    <h1>손끝으로 맺는<br>AI·에듀테크 약속</h1>
-    <p class="desc">서울특별시교육청 <b>「AI·에듀테크 공교육 도입 및 활용 가이드라인」</b>을 바탕으로, 우리 학교 학생이 AI·에듀테크 활용 규칙을 스스로 약속하는 <b>웹 서약서</b>를 만들어요. 그 과정에서 <b>교육용 4컷 만화</b>와 <b>우리 학교만의 스티커·배지</b>를 직접 디자인해요.</p>
-    <div class="cta">
-      <button type="button" class="btn main" id="enterBtn">서류철 열고 연수 안내 보기</button>
-      <a class="btn after" href="#flow" data-to="flow">150분 과정 보기</a>
-    </div>
-    <ul class="meta"><li><b>대상</b>초·중·고 교사</li><li><b>계정</b>구글 계정(senedu)</li><li><b>산출물</b>웹 서약서 · 만화 · 스티커·배지</li></ul>
-  </div>
-  <div class="landing hero-fd">
-    <div class="fd" id="fd">
-      <div class="fd-stage" id="fdStage">
-        <div class="fd-base" id="fdBase"><div class="fd-back"></div><div class="fd-tab"></div><div class="fd-paper a"></div><div class="fd-paper b"></div><div class="fd-paper c"></div></div>
-        <div class="fd-lid" id="fdLid">
-          <div class="fd-cover"><div class="fd-sheen"></div>
-            <div class="fd-face">
-              <span class="fd-label"><small>학기 초</small><b>학생 제출용</b></span>
-              <div class="fd-head"><small>SEOUL · AI·EDUTECH</small><h2>AI·에듀테크<br>활용 서약서</h2><p>초등학교 · 중학교 · 고등학교</p></div>
-              <div class="fd-foot"><p>종이 대신, 웹으로</p><svg class="fd-mark" viewBox="0 0 300 84" aria-hidden="true"><defs><linearGradient id="fdChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9FC3CB"/><stop offset=".58" stop-color="#F4FDFF"/><stop offset="1" stop-color="#7FA3AD"/></linearGradient></defs><text x="150" y="62" text-anchor="middle" font-family="Paperlogy,sans-serif" font-weight="800" font-style="italic" font-size="60" letter-spacing="4" fill="none" stroke="url(#fdChrome)" stroke-width="2">WEB</text></svg></div>
-            </div>
-            <svg class="fd-pclip" viewBox="0 0 24 94" aria-hidden="true"><path d="M9 26V72a4.5 4.5 0 0 0 9 0V12a8 8 0 0 0-16 0V80a10 10 0 0 0 20 0V30" fill="none" stroke="#DDE9EC" stroke-width="2.4" stroke-linecap="round"/></svg>
-          </div>
-          <div class="fd-spine"></div>
-        </div>
-        <svg class="fd-bclip" viewBox="0 0 120 64" aria-hidden="true"><path d="M80 15C60 19 46 27 31 23.5a9 9 0 1 0 0 17C46 37 60 45 80 49" fill="none" stroke="#C9D6DA" stroke-width="2.8" stroke-linecap="round"/><path d="M76 5h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H76z" fill="#14181A"/><rect x="86" y="5" width="8" height="54" fill="#fff" opacity=".18"/></svg>
-      </div>
-      <p class="fd-tip">👆 서류철을 눌러 열어 보세요</p>
-    </div>
-  </div>
+<header class="intro" id="intro">
+  <span class="pill">AI·에듀테크 활용 가이드라인 디자인 연수 · 3차시 150분</span>
+  <h1>손끝으로 맺는 AI·에듀테크 약속</h1>
+  <p class="desc">서울특별시교육청 <b>「AI·에듀테크 공교육 도입 및 활용 가이드라인」</b>을 바탕으로, 우리 학교 학생이 AI·에듀테크 활용 규칙을 스스로 약속하는 <b>웹 서약서</b>를 만들어요. 그 과정에서 <b>교육용 4컷 만화</b>와 <b>우리 학교만의 스티커·배지</b>를 직접 디자인해요.</p>
+  <ul class="meta"><li><b>대상</b>초·중·고 교사</li><li><b>계정</b>구글 계정(senedu)</li><li><b>산출물</b>웹 서약서 · 만화 · 스티커·배지</li></ul>
 </header>
 
 <main>
@@ -540,7 +559,7 @@ prep.forEach(x=>{ try{ x.checked=localStorage.getItem('prep_'+x.dataset.k)==='1'
 /* 첫 화면 서류철 */
 function fdLayout(){
  const st=document.getElementById('fdStage'); if(!st) return; const W=st.clientWidth;
- const fw=Math.round(Math.min(W*.74,320)), fh=Math.round(fw/.75), top=20;
+ const fw=Math.round(Math.max(180,Math.min(W*.74,320,(innerHeight-300)*.75))), fh=Math.round(fw/.75), top=20;
  st.style.setProperty('--fw',fw+'px'); st.style.setProperty('--fh',fh+'px'); st.style.setProperty('--fx',(W/2-fw/2)+'px'); st.style.setProperty('--fy',top+'px');
  st.style.height=(top+fh+30)+'px';
 }
@@ -549,18 +568,20 @@ document.addEventListener('pointermove',e=>{ const st=document.getElementById('f
  const r=st.getBoundingClientRect(); const x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)), y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
  st.style.setProperty('--tx',(x*7).toFixed(2)+'deg'); st.style.setProperty('--ty',(-y*6).toFixed(2)+'deg'); st.style.setProperty('--lx',(50+x*40)+'%'); });
 
-/* 표지: 서류철을 누르면 열리면서 산출물 카드가 튀어나와요 */
-document.body.classList.add('cover');
+
+/* 홈: 서류철을 열면 그 안으로 들어가듯 화면이 바뀌어요 */
 let ENTERED=false;
 function enterGuide(){
- const fd=document.getElementById('fd');
- if(ENTERED){ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6,behavior:'smooth'}); return; }
- ENTERED=true; fd.classList.add('s1'); setTimeout(()=>fd.classList.add('s2'),220);
- setTimeout(()=>{ document.body.classList.remove('cover'); const g=document.getElementById('exGrid'); g.classList.remove('fly');
-  requestAnimationFrame(()=>{ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6,behavior:'smooth'});
-   setTimeout(()=>g.classList.add('fly'),250); }); },850);
- setTimeout(()=>{ fd.classList.remove('s2'); setTimeout(()=>fd.classList.remove('s1'),700); },2600);
+ if(ENTERED) return; ENTERED=true;
+ const home=document.getElementById('home'), fd=document.getElementById('fd'), st=document.getElementById('fdStage');
+ const r=st.getBoundingClientRect(); st.style.setProperty('--zs',(Math.max(innerWidth/r.width,innerHeight/r.height)*1.6).toFixed(2));
+ home.classList.add('go'); fd.classList.add('s1'); setTimeout(()=>fd.classList.add('s2'),200);
+ setTimeout(()=>home.classList.add('zoom'),950);
+ setTimeout(()=>{ home.classList.add('out'); document.body.classList.add('in'); },1650);
+ setTimeout(()=>home.classList.add('gone'),2300);
 }
-if(location.hash&&location.hash.length>1){ document.body.classList.remove('cover'); ENTERED=true; }
+function skipHome(){ ENTERED=true; document.getElementById('home').classList.add('gone'); document.body.classList.add('in'); }
+if(location.hash&&location.hash.length>1){ skipHome(); const t=document.getElementById(location.hash.slice(1)); if(t) setTimeout(()=>WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6}),50); }
+document.getElementById('brandHome')&&0;
 
 </script></body></html>
