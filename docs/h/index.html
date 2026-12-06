@@ -95,11 +95,12 @@
 .player.lv-m .pcap[data-t="think"] span{border-style:dashed;background:#fbfbff}
 .player.lv-m .pcap[data-t="think"] span::after{width:9px;height:9px;border-radius:50%;border:1.6px dashed #222;background:#fbfbff;transform:none;bottom:-16px}
 
-/* 고등 영화 자막 */
-.player.lv-h .pcap{top:auto;bottom:0;left:0;right:0;padding:28px 16px 26px;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.72) 45%);transform:none}
-.player.lv-h .pcap span{background:none;box-shadow:none;border:0;color:#fff;font-size:min(20px,4.8vw);font-weight:600;padding:0;text-shadow:0 1px 4px rgba(0,0,0,.9)}
-.player.lv-h .pcap[data-t="think"] span{font-style:italic;font-weight:400;color:#e9ebf5}
-.player.lv-h .pcap[data-t="think"] span::before{content:"("}.player.lv-h .pcap[data-t="think"] span::after{content:")"}
+/* 고등 자막 */
+.player.lv-h .pcap{top:auto;bottom:7%;left:4%;right:4%;padding:0;justify-content:center;background:none;transform:none}
+.player.lv-h .pcap span{background:rgba(8,10,20,.82);box-shadow:0 4px 14px rgba(0,0,0,.35);border:0;border-radius:10px;color:#fff;font-size:min(21px,5vw);font-weight:600;line-height:1.45;padding:9px 16px;text-shadow:none;max-width:100%}
+.player.lv-h .pcap[data-t="think"] span{font-style:normal;color:#E8ECFF;background:rgba(30,40,90,.86)}
+.player.lv-h .pcap[data-t="think"] span::before{content:"속마음 · ";font-size:.78em;font-weight:500;color:#A9B4FF}
+.player.lv-h .pcap[data-t="think"] span::after{content:""}
 .player.lv-h .pbar{z-index:3}
 
 /* 중등 칭호 보드 */
@@ -4262,9 +4263,10 @@ const nope=el=>{ el.classList.remove('nope'); void el.offsetWidth; el.classList.
 document.addEventListener('click',e=>{
  const ch=e.target.closest('.mz-chip'); if(ch){ const gi=+ch.parentElement.dataset.gi, M=MISSIONS[gi], i=+ch.dataset.i, seq=MZ.seq[gi]=MZ.seq[gi]||[];
   if(ch.classList.contains('on')||S.quizPick[gi]>=0) return;
+  if(!M.answer.includes(i)){ mzHint(gi,M.trap||'이 카드는 순서에 넣으면 안 돼요.'); nope(ch); return; }
   if(M.answer[seq.length]!==i){ mzHint(gi,M.hints[seq.length]||'순서를 다시 생각해 봐요.'); nope(ch); return; }
   mzOk(gi); seq.push(i); ch.classList.add('on'); ch.querySelector('i').textContent=seq.length; SFX.play('tick');
-  if(seq.length===M.items.length) mzDone(gi); return; }
+  if(seq.length===M.answer.length) mzDone(gi); return; }
  const x=e.target.closest('.mz-x'); if(x){ const pop=x.closest('.mz-pop'), wrap=pop.parentElement, gi=+wrap.dataset.gi, M=MISSIONS[gi], i=+pop.dataset.i;
   if(S.quizPick[gi]>=0) return;
   if(!M.pops[i][3]){ mzHint(gi,M.hint); nope(pop); return; }
@@ -4418,32 +4420,33 @@ const MISSIONS_LV={
     done:'도움받은 곳을 밝혔어요. 출처 체커 칭호에 다가갔어요!' }
  ],
  h:[
-  { kind:'order', title:'토론 준비, 무엇부터 할까요?',
-    guide:'사회 토론 수행평가를 준비해요. <b>먼저 할 일부터 순서대로</b> 카드를 눌러요.',
-    items:[['🤖','AI에게 근거 목록 받기'],['✏️','내 입장과 이유 먼저 정리하기'],['🔎','AI 근거의 출처·사실 검증하기'],['🗣️','검증한 근거로 내 논리 완성하기']], answer:[1,0,2,3],
-    hints:['AI보다 <b>내 입장</b>을 먼저 세워요.','입장을 세웠다면, 이제 AI로 근거를 넓혀요.','AI가 준 근거는 <b>출처와 사실</b>부터 검증해요.'],
-    done:'입장 → 확장 → 검증 → 내 논리. 주도성 검증 완료.' },
-  { kind:'close', title:'목적과 무관한 알림 정리',
-    guide:'학교 노트북으로 진로 탐색 보고서를 쓰는 중이에요.<br><b>보고서 목적과 무관한 알림만 ✕로 닫아요.</b> 목적에 맞는 알림은 남겨 둬요.',
-    task:'진로 탐색 보고서 · 학과 비교', pops:[['🛍️','쇼핑','장바구니 상품 할인 종료 임박',true],['📘','학습 플랫폼','진로 보고서 제출 마감 D-2',false],['📺','동영상','추천 영상 12개가 올라왔어요',true],['🤖','AI 학습 도우미','관심 학과 3곳 교육과정 비교표를 만들까요?',false],['🎮','게임','시즌 이벤트가 시작됐어요',true]],
-    hint:'이 알림은 <b>보고서 목적에 맞아요</b>. 그대로 둬요.', done:'목적에 맞는 도구만 남겼어요. 합목적성 검증 완료.' },
-  { kind:'flip', title:'다른 관점을 지우는 말 바꾸기',
-    guide:'교실에서 조별 토론 자료를 만들어요. 민재가 반대 측 근거를 넣자고 해요.<br><b>다른 관점을 무시하는 말을 찾아 눌러요.</b> 누르면 존중하는 말로 바뀌어요.',
-    ask:['민재','반대 측 근거도 넣었으면 해요.'],
-    msgs:[['수아','시간 없어. AI로 우리 쪽만 정리하자.','반대 근거도 AI로 찾아보고 같이 검증하자.',true],['지호','반대 근거가 있어야 우리 논리가 단단해져.',null,false],['수아','그건 우리 입장이랑 안 맞잖아. 빼.','안 맞으니까 더 필요해. 반박까지 준비하자.',true],['선생님','서로 다른 관점을 정리해 보세요.',null,false],['수아','민재 말은 됐고, 내가 알아서 할게.','민재 의견 고마워. 각자 근거 하나씩 맡자.',true]],
-    reply:['민재','좋아요! 반대 측 근거는 제가 정리할게요.'],
-    hint:'이 말은 <b>이미 존중하는 말</b>이에요. 다른 관점을 지우는 말을 찾아봐요.', done:'다른 관점을 함께 담았어요. 포용성 검증 완료.' },
-  { kind:'mask', title:'설문 자료 익명화하고 질문',
-    guide:'공용 PC에서 설문 결과를 AI로 분석하려고 해요.<br><b>① 친구들의 개인정보(이름·학번·연락처)를 눌러 가려요.</b><br><b>② 다 가리면 [분석 요청], 끝나면 [로그아웃]을 눌러요.</b>',
-    text:[['설문 응답 정리: ',false],['김민지',true],['(',false],['2학년 3반 14번',true],[', ',false],['010-3456-7890',true],[') "주 3회 이상 이용", ',false],['박도윤',true],[' "거의 이용 안 함". 이 응답 경향을 분석해 줘.',false]],
-    bot:'분석할 자료를 보내 주세요.', ans:'익명화된 응답 기준으로, 이용 빈도에 따라 두 집단으로 나눠 비교해 볼게요.',
-    hint:'여기는 개인정보가 아니에요. <b>이름·학번·연락처</b>를 찾아 눌러요.', done:'익명화하고, 공용 PC는 로그아웃까지. 안전성 검증 완료.' },
-  { kind:'label', title:'활용 범위 표기하고 제출',
-    guide:'수행평가 보고서를 내기 전이에요. 스티커를 <b>끌어서</b> 알맞은 곳에 붙여요.<br><b>🤖 AI 도움</b>은 AI가 만들거나 다듬은 곳에, <b>🔗 출처</b>는 외부 자료를 가져온 곳에. 내가 직접 한 곳에는 붙이지 않아요.',
-    parts:[['📝 서론','AI가 문장을 다듬어 준 서론 문단',"ai"],['📊 통계','통계청 자료에서 가져온 이용률 그래프',"src"],['🎤 인터뷰','친구 5명을 내가 직접 인터뷰한 내용',null],['📚 선행 연구','학술 논문에서 인용한 결과 두 문장',"src"],['✍️ 결론','조사 결과로 내가 쓴 결론',null]],
+  { kind:'order', title:'토론 준비, 무엇을 어떤 순서로?',
+    guide:'사회 토론 수행평가를 준비해요. 카드 5장 중 <b>하면 안 되는 1장은 빼고</b>, 나머지 4장을 <b>올바른 순서로</b> 눌러요.',
+    items:[['🤖','AI에게 찬반 근거 목록 받기'],['✏️','내 입장과 핵심 이유 먼저 세우기'],['📋','AI가 쓴 발언문을 그대로 외워 발표하기'],['🔎','AI 근거의 원출처와 수치 검증하기'],['🗣️','검증한 근거로 반론까지 대비하기']], answer:[1,0,3,4],
+    trap:'AI가 쓴 발언문을 그대로 쓰면 <b>내 논리</b>가 아니에요. 이 카드는 빼야 해요.',
+    hints:['AI를 쓰기 전에 <b>내 입장</b>부터 세워요.','입장을 세웠으면 AI로 근거의 폭을 넓혀요.','AI 근거는 <b>원출처와 수치</b>를 확인하기 전엔 쓸 수 없어요.'],
+    done:'입장 → 확장 → 검증 → 반론 대비. AI는 내 논리를 돕는 도구였어요.' },
+  { kind:'close', title:'지금 목적에 맞는 것만 남기기',
+    guide:'진로 탐색 보고서(<b>관심 학과 3곳 비교</b>)를 쓰는 중이에요.<br>공부에 관한 알림이라도 <b>지금 목적과 다르면 ✕로 닫아요.</b> 목적에 맞는 것만 남겨요.',
+    task:'진로 탐색 보고서 · 관심 학과 3곳 비교', pops:[['🤖','AI 학습 도우미','관심 학과 3곳의 교육과정 비교표를 만들까요?',false],['📗','학습 앱','오늘의 영어 단어 30개 복습할 시간이에요',true],['🤖','AI 학습 도우미','어제 하던 수학 문제 풀이를 이어서 볼까요?',true],['📘','학습 플랫폼','진로 보고서 제출 마감 D-2',false],['🏫','대학 누리집','관심 학과 졸업 후 진로 자료가 업데이트됐어요',false],['📰','뉴스','요즘 뜨는 입시 전략 영상 모음',true]],
+    hint:'이 알림은 <b>지금 보고서 목적</b>(학과 비교)에 바로 쓰여요. 남겨 둬요.', done:'좋은 도구라도 목적이 다르면 닫는 것, 그게 합목적성이에요.' },
+  { kind:'flip', title:'은근히 배제하는 말 바꾸기',
+    guide:'조별 토론 자료를 만들어요. 대놓고 무시하진 않지만 <b>다른 관점이나 사람을 은근히 빼는 말</b>이 섞여 있어요.<br>그런 말을 찾아 누르면 존중하는 말로 바뀌어요.',
+    ask:['민재','반대 측 근거도 넣었으면 해요. 자료도 찾아 왔어요.'],
+    msgs:[['수아','좋아. 근데 민재 자료는 각주에만 짧게 넣자.','민재 자료는 본문에 넣고, 우리 근거와 나란히 비교하자.',true],['지호','반대 근거가 있어야 반박도 준비할 수 있어.',null,false],['수아','다수결로 정하자. 반대 근거는 3:1이니까 빼는 걸로.','숫자로 정하기 전에 반대 근거가 왜 중요한지 들어 보자.',true],['지호','민재가 찾은 통계, 출처가 확실해서 좋다.',null,false],['수아','AI가 정리한 게 더 정확하니까 민재 메모는 안 봐도 될 듯.','AI 정리와 민재 메모를 같이 놓고 서로 검증해 보자.',true]],
+    reply:['민재','고마워요. 반대 측 근거는 제가 검증까지 맡을게요.'],
+    hint:'이 말은 <b>이미 관점을 존중하는 말</b>이에요. 은근히 빼는 말을 찾아봐요.', done:'다른 관점이 들어올 자리를 만들었어요. 포용성 검증 완료.' },
+  { kind:'mask', title:'설문 자료, 누구인지 알 수 없게',
+    guide:'공용 PC에서 설문 결과를 AI로 분석하려고 해요.<br><b>이름·연락처뿐 아니라, 합치면 누군지 알 수 있는 정보</b>(학번, 눈에 띄는 역할)까지 눌러서 가려요.<br>다 가리면 [보내기], 끝나면 [로그아웃]을 눌러요.',
+    text:[['응답1: ',false],['김민지',true],[' · ',false],['2학년 3반 14번',true],[' · ',false],['학생회장',true],[' — "SNS 하루 3시간 이상, 수면 부족". 응답2: ',false],['010-3456-7890',true],[' · ',false],['축구부 주장',true],[' — "주말에만 이용". 응답 경향을 분석해 줘.',false]],
+    bot:'분석할 자료를 보내 주세요.', ans:'익명화된 응답으로 이용 시간과 수면의 관계를 분석해 볼게요.',
+    hint:'이 부분은 분석에 필요한 <b>응답 내용</b>이에요. 사람을 알아볼 수 있는 정보만 가려요.', done:'이름이 없어도 알아볼 수 있는 정보까지 가렸어요. 익명화 + 로그아웃, 안전성 검증 완료.' },
+  { kind:'label', title:'AI·자료 활용 범위 표기',
+    guide:'수행평가 보고서를 내기 전이에요. 스티커를 <b>끌어서</b> 붙여요.<br><b>🤖 AI 도움</b>: AI를 쓴 곳(작은 도움이라도), <b>🔗 출처</b>: 남의 자료를 가져오거나 바탕으로 한 곳. 온전히 내가 한 곳에는 붙이지 않아요.',
+    parts:[['📝 서론','AI가 맞춤법과 문장 흐름만 다듬어 준 서론',"ai"],['💡 주제 선정','AI와 브레인스토밍한 뒤 내가 골라 정한 주제',"ai"],['📊 통계','통계청 자료를 내가 다시 그린 그래프',"src"],['🎤 인터뷰','친구 5명을 내가 직접 인터뷰한 내용',null],['📖 개념 설명','교과서 설명을 내 말로 바꿔 쓴 문단',"src"],['✍️ 결론','조사 결과를 바탕으로 내가 쓴 결론',null]],
     stickers:[['ai','🤖 AI 도움'],['src','🔗 출처']],
-    hint:{ wrong:'다른 스티커가 맞아요. 이 부분을 <b>어떻게 만들었는지</b> 다시 읽어 봐요.', mine:'여기는 <b>내가 직접 한 곳</b>이에요.' },
-    done:'활용 범위를 정직하게 밝혔어요. 투명성 검증 완료.' }
+    hint:{ wrong:'다른 스티커가 맞아요. <b>무엇의 도움</b>을 받았는지 다시 읽어 봐요.', mine:'여기는 <b>온전히 내가 한 곳</b>이에요.' },
+    done:'작은 AI 도움과 바꿔 쓴 자료까지 밝혔어요. 투명성 검증 완료.' }
  ]
 };
 if(MISSIONS_LV[LV]){ MISSIONS.splice(0,5,...MISSIONS_LV[LV]); MISSIONS[4].dh='📑 청소년 SNS 이용 실태 · 수행평가 보고서'; }

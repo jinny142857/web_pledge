@@ -4262,9 +4262,10 @@ const nope=el=>{ el.classList.remove('nope'); void el.offsetWidth; el.classList.
 document.addEventListener('click',e=>{
  const ch=e.target.closest('.mz-chip'); if(ch){ const gi=+ch.parentElement.dataset.gi, M=MISSIONS[gi], i=+ch.dataset.i, seq=MZ.seq[gi]=MZ.seq[gi]||[];
   if(ch.classList.contains('on')||S.quizPick[gi]>=0) return;
+  if(!M.answer.includes(i)){ mzHint(gi,M.trap||'이 카드는 순서에 넣으면 안 돼요.'); nope(ch); return; }
   if(M.answer[seq.length]!==i){ mzHint(gi,M.hints[seq.length]||'순서를 다시 생각해 봐요.'); nope(ch); return; }
   mzOk(gi); seq.push(i); ch.classList.add('on'); ch.querySelector('i').textContent=seq.length; SFX.play('tick');
-  if(seq.length===M.items.length) mzDone(gi); return; }
+  if(seq.length===M.answer.length) mzDone(gi); return; }
  const x=e.target.closest('.mz-x'); if(x){ const pop=x.closest('.mz-pop'), wrap=pop.parentElement, gi=+wrap.dataset.gi, M=MISSIONS[gi], i=+pop.dataset.i;
   if(S.quizPick[gi]>=0) return;
   if(!M.pops[i][3]){ mzHint(gi,M.hint); nope(pop); return; }
