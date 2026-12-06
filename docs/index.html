@@ -407,8 +407,8 @@ const IMG=n=>'guide/img/'+n;
 const LVN={e:'초등학교',m:'중학교',h:'고등학교'};
 const KIND=[
  {k:'pledge',t:'웹 서약서',c:['#27336B','#121A44'],files:lv=>[['홈 화면','sh_'+lv+'0.webp','top'],['4컷 만화 장면','sh_'+lv+'1.webp','top'],[lv==='e'?'행동 미션':'퀴즈','sh_'+lv+'2.webp','top']],go:lv=>lv+'/',sub:lv=>lv==='e'?'4컷 만화 → 행동 미션 → 약속 → 서명':'4컷 만화 → 퀴즈 → 약속 → 서명'},
- {k:'comic',t:'4컷 만화',c:['#1F7A86','#0C3D47'],files:lv=>V.map((v,i)=>[v,'comic_'+lv+i+'.webp','']),sub:lv=>({e:'3D 클레이',m:'2D 웹툰',h:'실사'})[lv]+' · 핵심가치 5편'},
- {k:'stk',t:'스티커·배지',c:['#6A4BC9','#33207A'],files:lv=>V.map((v,i)=>[v,'stk_'+lv+i+'.webp','contain']),sub:lv=>({e:'원형 스티커 5종',m:'칭호 패치 5종',h:'인증 배지 5종'})[lv]},
+ {k:'comic',t:'4컷 만화',c:['#1F7A86','#0C3D47'],files:lv=>[['안전성 · 말풍선 대사 포함','comic4_'+lv+'.webp','top']],sub:lv=>({e:'3D 클레이',m:'2D 웹툰',h:'실사'})[lv]+' · 대표 예시'},
+ {k:'stk',t:'스티커·배지',c:['#6A4BC9','#33207A'],files:lv=>V.map((v,i)=>[v,'stk_'+lv+i+'.webp','contain']),sub:lv=>({e:'핵심가치 스티커 5종',m:'칭호 패치 5종',h:'인증 배지 5종'})[lv]},
  {k:'cert',t:'인증서',c:['#A8873A','#5E4613'],files:lv=>[['서명한 A4 인증서','cert_'+lv+'.webp','top']],sub:()=>'학생 서명이 담긴 A4 이미지'}
 ];
 let LV='e';
