@@ -463,7 +463,7 @@ const LB={list:[],i:0};
 function lbShow(){ const [name,src]=LB.list[LB.i]; document.getElementById('lbImg').src=IMG(src); document.getElementById('lbCap').textContent=name; document.querySelectorAll('.lb-nav').forEach(b=>b.hidden=LB.list.length<2); }
 
 document.addEventListener('click',e=>{
- const go=e.target.closest('[data-to]'); if(go){ e.preventDefault(); const t=document.getElementById(go.dataset.to); if(t) WRAP.scrollTo({top:t.offsetTop-(go.dataset.to==='intro'?0:64),behavior:'smooth'}); return; }
+ const go=e.target.closest('[data-to]'); if(go){ e.preventDefault(); const t=document.getElementById(go.dataset.to); if(t) WRAP.scrollTo({top:t.offsetTop-(go.dataset.to==='intro'?0:document.getElementById('nav').offsetHeight-6),behavior:'smooth'}); return; }
  const lv=e.target.closest('[data-live]'); if(lv){ openLive(lv.dataset.live); return; }
  if(e.target.closest('.live-x')){ closeLive(); return; }
  const hit=e.target.closest('.gf-hit');
@@ -473,7 +473,7 @@ document.addEventListener('click',e=>{
  if(sh){ const K=KIND.find(k=>k.k===sh.closest('.gfo').dataset.k); LB.list=K.files(LV); LB.i=+sh.dataset.i; lbShow(); document.getElementById('lb').hidden=false; return; }
  if(e.target.closest('.lb-x')||e.target.id==='lb'){ document.getElementById('lb').hidden=true; return; }
  const nv=e.target.closest('.lb-nav'); if(nv){ LB.i=(LB.i+(nv.classList.contains('next')?1:-1)+LB.list.length)%LB.list.length; lbShow(); return; }
- if(e.target.closest('#fdLid,#fdBase')){ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-64,behavior:'smooth'}); return; }
+ if(e.target.closest('#fdLid,#fdBase')){ const t=document.getElementById('examples'); WRAP.scrollTo({top:t.offsetTop-document.getElementById('nav').offsetHeight+6,behavior:'smooth'}); return; }
  if(!e.target.closest('.gfo')) document.querySelectorAll('.gfo.open').forEach(x=>x.classList.remove('open'));
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getElementById('lb').hidden=true; if(!document.getElementById('live').hidden) closeLive(); }
@@ -484,7 +484,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getEleme
 const SECS=['examples','folders','flow','tools','prep'];
 WRAP.addEventListener('scroll',()=>{ const y=WRAP.scrollTop+140; let cur='';
  SECS.forEach(id=>{ const el=document.getElementById(id); if(el.offsetTop<=y) cur=id; });
- document.querySelectorAll('.tabs-nav a').forEach(a=>{ const on=a.dataset.to===cur; if(on&&!a.classList.contains('on')) a.scrollIntoView({inline:'center',block:'nearest'}); a.classList.toggle('on',on); }); },{passive:true});
+ document.querySelectorAll('.tabs-nav a').forEach(a=>{ const on=a.dataset.to===cur; if(on&&!a.classList.contains('on')){ const n=a.parentElement; n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'}); } a.classList.toggle('on',on); }); },{passive:true});
 
 /* 150분 막대 */
 const TL=[[1,'예시 체험',10],[1,'가치·약속',15],[1,'미션·퀴즈',15],[1,'콘티',10],[2,'만화 스킬',10],[2,'4컷 만화',20],[2,'스티커 스킬',5],[2,'스티커·배지',15],[3,'웹 스킬',5],[3,'조립',20],[3,'테스트',10],[3,'QR·인쇄',10],[3,'공유',5]];
