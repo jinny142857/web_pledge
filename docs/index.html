@@ -269,6 +269,7 @@ main{padding-bottom:30px}
 .ck input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;border-radius:6px;border:2px solid #9AA0B8;display:grid;place-items:center;background:#fff}
 .ck input:checked{background:var(--red);border-color:var(--red)}
 .ck input:checked::after{content:'✓';font-size:15px;font-weight:800;color:#fff}
+.ck span small{margin-left:8px;font-size:13px;font-weight:600;color:#8C90A6}
 .ck input:checked+span{color:#9AA0B8;text-decoration:line-through}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
@@ -383,8 +384,8 @@ main{padding-bottom:30px}
         <thead><tr><th>차시</th><th>하는 일</th><th>만드는 것</th></tr></thead>
         <tbody>
           <tr><td><b>1차시</b><small>가이드에서 약속으로</small></td><td><ul><li>예시 서약서 직접 해 보기 <em>10분</em></li><li>핵심가치 5가지·약속 문장 뽑기 <em>15분</em></li><li>미션·퀴즈 문항 만들기 <em>15분</em></li><li>4컷 콘티·대사 짜기 <em>10분</em></li></ul></td><td><span class="chip">약속 문장</span><span class="chip">미션·퀴즈</span><span class="chip">콘티</span></td></tr>
-          <tr><td><b>2차시</b><small>약속이 그림으로</small></td><td><ul><li>나만의 만화 스킬 만들기 <em>10분</em></li><li>4컷 만화 5편 만들기 <em>20분</em></li><li>스티커·배지 스킬 만들기 <em>5분</em></li><li>스티커·배지 5종 디자인 <em>15분</em></li></ul></td><td><span class="chip">4컷 만화 5편</span><span class="chip">스티커·배지 5종</span></td></tr>
-          <tr><td><b>3차시</b><small>서약서 완성과 확산</small></td><td><ul><li>만들기 도우미로 조립하기 <em>25분</em></li><li>학생 눈으로 테스트·수정 <em>10분</em></li><li>링크·QR·인쇄물 만들기 <em>10분</em></li><li>서로 해 보고 공유하기 <em>5분</em></li></ul></td><td><span class="chip">우리 학교 웹 서약서</span><span class="chip">인쇄용 스티커</span></td></tr>
+          <tr><td><b>2차시</b><small>약속이 그림으로</small></td><td><ul><li>만화 제작 스킬 만들기 <em>10분</em></li><li>4컷 만화 5편 만들기 <em>20분</em></li><li>스티커 디자인 스킬 만들기 <em>5분</em></li><li>스티커·배지 5종 디자인 <em>15분</em></li></ul></td><td><span class="chip">4컷 만화 5편</span><span class="chip">스티커·배지 5종</span></td></tr>
+          <tr><td><b>3차시</b><small>서약서 완성과 확산</small></td><td><ul><li>학생 참여형 웹 제작 스킬 만들기 <em>5분</em></li><li>만들기 도우미로 조립하기 <em>20분</em></li><li>학생 눈으로 테스트·수정 <em>10분</em></li><li>링크·QR·인쇄물 만들기 <em>10분</em></li><li>서로 해 보고 공유하기 <em>5분</em></li></ul></td><td><span class="chip">우리 학교 웹 서약서</span><span class="chip">인쇄용 스티커</span></td></tr>
         </tbody>
       </table>
       <p class="fine">세부 시간은 예시이며 현장 상황에 따라 조정돼요.</p>
@@ -394,24 +395,25 @@ main{padding-bottom:30px}
   <section class="sec" id="tools">
     <div class="sh"><span class="no">4</span><div><h2>연수 도구</h2><p>혼자서는 150분 안에 끝내기 어려운 부분을 두 가지 도구로 채워요.</p></div></div>
     <div class="tool-grid">
-      <div class="sheet tool"><span class="stamp">직접 제작</span><h3>나만의 스킬 2가지</h3><p>한 번 만들어 두면 다음 만화, 다음 스티커에도 계속 쓰는 AI 작업 지침이에요.</p>
-        <dl><dt>만화 스킬</dt><dd>그림체·캐릭터를 고정하고, 4컷 형식과 금지 조건을 담아요.</dd><dt>스티커·배지 스킬</dt><dd>레퍼런스에서 색·모양·글자·테두리 규칙을 뽑아 5종 톤을 맞춰요.</dd></dl></div>
+      <div class="sheet tool"><span class="stamp">직접 제작</span><h3>나만의 스킬 3가지</h3><p>한 번 만들어 두면 다음 수업 자료에도 계속 쓰는 AI 작업 지침이에요.</p>
+        <dl><dt>만화 제작 스킬</dt><dd>그림체·캐릭터를 고정하고, 4컷 형식과 금지 조건을 담아요.</dd><dt>스티커 디자인 스킬</dt><dd>레퍼런스에서 색·모양·글자·테두리 규칙을 뽑아 5종 톤을 맞춰요.</dd><dt>학생 참여형 웹 제작 스킬</dt><dd>학생이 보고, 풀고, 모으는 웹 자료의 흐름과 화면 규칙을 담아요.</dd></dl></div>
       <div class="sheet tool"><span class="stamp blue">강사 제공</span><h3>만들기 도우미</h3><p>AI가 만든 그림과 글을 웹 서약서로 바꿔 주는 템플릿 웹이에요.</p>
         <dl><dt>4컷 자르기</dt><dd>한 장으로 나온 4컷을 네 칸으로 나누고 워터마크를 정리해요.</dd><dt>말풍선 넣기</dt><dd>대사를 그림 위에 얹어요.</dd><dt>이미지 넣기</dt><dd>그림을 서약서 파일 하나에 담아요.</dd><dt>학교급 템플릿</dt><dd>초·중·고 서약서 틀을 골라 써요.</dd></dl></div>
     </div>
   </section>
 
   <section class="sec" id="prep">
-    <div class="sh"><span class="no">5</span><div><h2>준비물과 가져가는 것</h2><p>연수 전에 준비물을 체크해 두세요. 체크한 내용은 이 기기에 남아요.</p></div></div>
+    <div class="sh"><span class="no">5</span><div><h2>준비물과 가져가는 것</h2><p>연수 전에 준비물을 체크해 두세요. GitHub와 Netlify는 구글 계정으로 바로 가입할 수 있어요.</p></div></div>
     <div class="prep-grid">
       <div class="sheet"><h3>준비물</h3>
         <label class="ck"><input type="checkbox" data-k="p1"><span>노트북</span></label>
         <label class="ck"><input type="checkbox" data-k="p2"><span>구글 계정 (senedu)</span></label>
         <label class="ck"><input type="checkbox" data-k="p3"><span>학교 교표 이미지 (PNG)</span></label>
-        <label class="ck"><input type="checkbox" data-k="p4"><span>테스트용 휴대폰 또는 디벗</span></label>
+        <label class="ck"><input type="checkbox" data-k="p4"><span>GitHub 계정 <small>구글 계정으로 가입</small></span></label>
+        <label class="ck"><input type="checkbox" data-k="p5"><span>Netlify 계정 <small>구글 계정으로 가입</small></span></label>
         <div class="bar"><i id="prepBar"></i></div></div>
       <div class="sheet"><h3>가져가는 것</h3>
-        <table class="take"><tr><th>웹 서약서</th><td>우리 학교 이름·교표가 들어간 배포 주소와 QR</td></tr><tr><th>4컷 만화</th><td>핵심가치 5편 (수업·가정통신문에도 활용)</td></tr><tr><th>스티커·배지</th><td>5종과 인쇄용 A4 시트</td></tr><tr><th>디벗 스티커</th><td>학년·반·이름 칸이 있는 부착용 스티커</td></tr><tr><th>인증서</th><td>학생 서명이 담긴 A4 이미지</td></tr><tr><th>나만의 스킬</th><td>만화 스킬 · 스티커·배지 스킬</td></tr></table></div>
+        <table class="take"><tr><th>웹 서약서</th><td>우리 학교 이름·교표가 들어간 배포 주소와 QR</td></tr><tr><th>4컷 만화</th><td>핵심가치 5편 (수업·가정통신문에도 활용)</td></tr><tr><th>스티커·배지</th><td>5종과 인쇄용 A4 시트</td></tr><tr><th>디벗 스티커</th><td>학년·반·이름 칸이 있는 부착용 스티커</td></tr><tr><th>인증서</th><td>학생 서명이 담긴 A4 이미지</td></tr><tr><th>나만의 스킬</th><td>만화 제작 · 스티커 디자인 · 학생 참여형 웹 제작 스킬</td></tr></table></div>
     </div>
   </section>
 </main>
@@ -485,7 +487,7 @@ WRAP.addEventListener('scroll',()=>{ const y=WRAP.scrollTop+140; let cur='';
  document.querySelectorAll('.tabs-nav a').forEach(a=>{ const on=a.dataset.to===cur; if(on&&!a.classList.contains('on')) a.scrollIntoView({inline:'center',block:'nearest'}); a.classList.toggle('on',on); }); },{passive:true});
 
 /* 150분 막대 */
-const TL=[[1,'예시 체험',10],[1,'가치·약속',15],[1,'미션·퀴즈',15],[1,'콘티',10],[2,'만화 스킬',10],[2,'4컷 만화',20],[2,'배지 스킬',5],[2,'스티커·배지',15],[3,'조립',25],[3,'테스트',10],[3,'QR·인쇄',10],[3,'공유',5]];
+const TL=[[1,'예시 체험',10],[1,'가치·약속',15],[1,'미션·퀴즈',15],[1,'콘티',10],[2,'만화 스킬',10],[2,'4컷 만화',20],[2,'스티커 스킬',5],[2,'스티커·배지',15],[3,'웹 스킬',5],[3,'조립',20],[3,'테스트',10],[3,'QR·인쇄',10],[3,'공유',5]];
 document.getElementById('tl').innerHTML=TL.map(([c,t,m])=>`<div class="c${c}" style="flex:${m}" title="${t} ${m}분"><span>${t}</span></div>`).join('');
 
 /* 준비물 체크 */
