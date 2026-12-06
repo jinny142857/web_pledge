@@ -182,6 +182,26 @@ body.opn-on{overflow:hidden}
 .tboard.reveal .tb:nth-child(5),.cert.reveal .cr:nth-child(5){animation-delay:.32s}
 @keyframes rvIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.opn *{transition:none!important;animation:none!important}}
+
+.cf{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(10,14,34,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}
+.cf.on{opacity:1}
+.cf-stage{position:relative;width:min(300px,78vw);aspect-ratio:3/4;perspective:1400px}
+.cf-pg{position:absolute;inset:0;z-index:var(--z);transform-origin:50% 0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.55,.05,.35,1),visibility 0s .75s}
+.cf-pg.flip{transform:rotateX(178deg) translateZ(1px);visibility:hidden}
+.cf-bk{position:absolute;inset:0;border-radius:10px;background:linear-gradient(#F3F0E6,#E9E4D4);transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf-in{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 5px #fff,inset 0 0 0 6px #C9A24A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px;text-align:center;color:#1E2B4D}
+.cf-in small{font-size:8.5px;letter-spacing:.2em;color:#8A7A4A}
+.cf-in em{font-style:normal;font-size:11px;letter-spacing:.08em;color:#6b7390}
+.cf-b{width:46%}.cf-b svg{width:100%;display:block}
+.cf-in b{font-size:24px;font-family:'Nanum Myeongjo',serif}
+.cf-in p{font-size:13px;color:#6b7390;margin:0}
+.cf-st{margin-top:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:#EEF0F5;color:#8a90a8}
+.cf-earn .cf-st{background:var(--c);color:#fff}
+.cf-earn .cf-b{transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.cf-earn.stamped .cf-b{transform:none;opacity:1}
+.cf-cover .cf-in{background:linear-gradient(160deg,#fff,#F6F1E3)}
+.cf-t{font-size:22px!important;margin:8px 0}
+.cf-n{margin-top:14px!important;font-size:12px!important;color:#8A7A4A!important}
 </style>
 <style>
 
@@ -4391,6 +4411,30 @@ if(LV==='m'||LV==='h'){ for(let i=0;i<5;i++) DEV_STICKERS[i]=(k=>()=>LV==='h'?he
 function devSticker(i,locked){ return LV==='h'?hexCert(i,locked):mPatch(i,locked); }
 
 /* 홈 화면 */
+
+/* 고등: 인증서 페이지 넘김 */
+function cfPage(i,locked,extra=''){ const b=BADGES[i];
+ return `<div class="cf-pg ${extra}" style="--c:${b.color};--z:${10-i}"><div class="cf-in">
+  <small>AI·EDUTECH LITERACY CERTIFICATE</small><em>인증 항목 ${String(i+1).padStart(2,'0')} · ${VEN[i]}</em>
+  <div class="cf-b">${hexCert(i,locked)}</div><b>${esc(b.name)}</b><p>${esc(b.desc)}</p>
+  <span class="cf-st">${locked?'검증 대기':'인증 완료'}</span></div><div class="cf-bk"></div></div>`; }
+function certFlip(mode,gi){
+ const ov=document.createElement('div'); ov.className='cf';
+ if(mode==='intro'){ ov.innerHTML=`<div class="cf-stage">${[0,1,2,3,4].map(i=>cfPage(i,true)).join('')}<div class="cf-pg cf-cover" style="--z:20"><div class="cf-in"><small>AI·EDUTECH LITERACY CERTIFICATE</small><b class="cf-t">AI·에듀테크 활용 인증서</b><p>${esc(INFO.school)}</p><p class="cf-n">인증 항목 5개를 차례로 검증받아요</p></div><div class="cf-bk"></div></div></div>`; }
+ else { ov.innerHTML=`<div class="cf-stage">${cfPage(gi,false,'cf-earn')}${cfPage(gi,true,'cf-top')}</div>`; }
+ document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+ const all=[...ov.querySelectorAll('.cf-pg')]; const pages=mode==='intro'?[all[5],all[0],all[1],all[2],all[3],all[4]]:all;
+ if(mode==='intro'){
+  let t=700; pages.forEach((p,k)=>{ if(k===pages.length-1) return; setTimeout(()=>{ p.classList.add('flip'); SFX.play('whoosh'); },t); t+=k===0?600:380; });
+  setTimeout(()=>{ ov.classList.remove('on'); setTimeout(()=>ov.remove(),500); },t+500);
+ } else {
+  const top=ov.querySelector('.cf-top');
+  setTimeout(()=>{ top.classList.add('flip'); SFX.play('whoosh'); },700);
+  setTimeout(()=>{ SFX.play('stamp'); ov.querySelector('.cf-earn').classList.add('stamped'); },1300);
+  setTimeout(()=>{ ov.classList.remove('on'); setTimeout(()=>ov.remove(),500); },2700);
+ }
+}
+let CF_LAST=-1;
 function boardHTML(pre){
  const n=S.earned.filter(Boolean).length, open=allEarned(), nx=nextGi();
  if(LV==='m'){
@@ -4410,6 +4454,7 @@ function boardHTML(pre){
    <span class="cr-t"><small>인증 항목 ${String(i+1).padStart(2,'0')} · ${VEN[i]}</small><b>${esc(b.name)}</b><em>${esc(b.desc)}</em></span>
    <span class="cr-s">${got?'인증 완료':i===nx?'검증 시작 →':'대기'}</span></button>`; }).join('');
  const d=new Date();
+ if(pre>=0&&CF_LAST!==pre){ CF_LAST=pre; setTimeout(()=>certFlip('earn',pre),120); }
  return `<div class="cert"><div class="cert-in">
   <div class="cert-h"><small>AI·EDUTECH LITERACY CERTIFICATE</small><b>AI·에듀테크 활용 인증서</b><span>${esc(INFO.school)} · ${d.getFullYear()}학년도</span></div>
   <div class="cert-p"><span>인증 진행</span><b>${n} / 5</b><i><u style="width:${n*20}%"></u></i></div>
@@ -4519,8 +4564,8 @@ function playOpening(){
  o.classList.add('run'); SFX.play('whoosh');
  if(LV==='h') setTimeout(()=>SFX.play('stamp'),150), setTimeout(()=>SFX.play('rise'),900);
  else setTimeout(()=>SFX.play('rise'),700);
- setTimeout(()=>{ SFX.play('sparkle'); o.classList.add('out'); },LV==='h'?2300:1900);
- setTimeout(()=>{ o.remove(); document.body.classList.remove('opn-on'); const b=document.querySelector('.tboard,.cert'); if(b){ b.classList.add('reveal'); } },LV==='h'?2900:2500);
+ setTimeout(()=>{ SFX.play('sparkle'); o.classList.add('out'); },LV==='h'?2100:1900);
+ setTimeout(()=>{ o.remove(); document.body.classList.remove('opn-on'); if(LV==='h'){ certFlip('intro'); setTimeout(()=>{ const b=document.querySelector('.cert'); if(b) b.classList.add('reveal'); },3600); } },LV==='h'?2600:2500);
 }
 function initOpening(){
  if(!(LV==='m'||LV==='h')||location.hash==='#teacher') return;
