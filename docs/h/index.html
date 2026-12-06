@@ -4109,7 +4109,7 @@ function buildStart(){
       <h1 class="h-title one" id="t0" tabindex="-1">${INFO.name}</h1>
       <p class="src">${INFO.source.replace(/^\S+\s/,'').replace(/\(v[\d.]+\)/,'')}의 <b>핵심가치 5가지</b> 기반</p>
       
-      <a class="lvback" href="${LV==='e'?'./':'../'}">‹ 다른 학교급 보기 · 지금 ${LV==='e'?'초등학교':LV==='m'?'중학교':'고등학교'}</a>
+      <a class="lvback" href="${LV==='e'?'./':'../'}">‹ 연수 안내로 · 지금 ${LV==='e'?'초등학교':LV==='m'?'중학교':'고등학교'}</a>
       <p class="guide" style="margin-top:8px;line-height:1.5">${LV!=='e'?`핵심가치 5가지를 하나씩 살펴보고 약속해요. ${LV==='m'?'미션을 깰 때마다 칭호를 얻고, 5개를 모으면 서약서가 열려요.':'항목마다 검증을 마치면 인증을 받고, 5개를 모두 받으면 인증서가 발급돼요.'}`:'여권을 펼쳐 핵심가치 쪽을 하나씩 채워요. 스티커 5개를 모으면 인증서가 열려요.'}</p>
 
     </div>
@@ -5260,12 +5260,15 @@ const A4={W:794,H:1123};
 function liveData(){ return {grade:v('grade'),cls:v('cls'),num:v('num'),name:v('name'),pname:v('pname'),padS,padP,guardian:S.guardian}; }
 /* 예시 인증서용 가짜 서명 (그린 선 모양만 흉내 냄) */
 function fakePad(seed){
-  const strokes=[]; let x=10, r=seed;
-  const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280; };
-  for(let w=0;w<3;w++){ const st=[]; const n=26+Math.floor(rnd()*10);
-    for(let i=0;i<n;i++){ const t=i/n; st.push({x:x+t*70+Math.sin(t*Math.PI*4+seed)*9, y:40+Math.cos(t*Math.PI*3+w)*16*(1-t*.4)+(rnd()-.5)*3}); }
-    strokes.push(st); x+=74; }
-  strokes.push([{x:12,y:66},{x:80,y:62},{x:160,y:64},{x:236,y:58}]);
+  /* 예시 서명: 흘림체 한 획 + 점 (Catmull-Rom으로 부드럽게) */
+  const S1=[[30, 70], [22, 40], [38, 14], [60, 12], [66, 34], [48, 62], [30, 74], [44, 66], [62, 48], [74, 44], [76, 60], [70, 72], [80, 62], [92, 46], [100, 44], [98, 62], [96, 72], [106, 58], [118, 40], [130, 30], [134, 40], [124, 62], [120, 76], [132, 64], [146, 48], [158, 46], [156, 62], [160, 70], [178, 54], [196, 38], [212, 30], [218, 40], [204, 66], [176, 84], [120, 92], [64, 92], [26, 86]], S3=[[149, 22], [153, 18]];
+  const sl=seed===7?0:.18, sx=seed===7?1:.88;
+  const cr=P=>{ const Q=[P[0],...P,P[P.length-1]], out=[];
+    for(let i=1;i<Q.length-2;i++){ const [p0,p1,p2,p3]=[Q[i-1],Q[i],Q[i+1],Q[i+2]];
+      for(let k=0;k<14;k++){ const t=k/14,t2=t*t,t3=t2*t; const f=j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3);
+        const x=f(0),y=f(1); out.push({x:x*sx-(y-50)*sl,y}); } }
+    const L=Q[Q.length-2]; out.push({x:L[0]*sx-(L[1]-50)*sl,y:L[1]}); return out; };
+  const strokes=[cr(S1),cr(S3)];
   return {inked:true,strokes,bounds(){ let a=1e9,b=1e9,c=-1e9,d=-1e9; strokes.forEach(s=>s.forEach(p=>{a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x);d=Math.max(d,p.y);})); return {x:a,y:b,w:c-a,h:d-b}; }};
 }
 function sampleData(){ return {grade:'3',cls:'1',num:'5',name:LV==='e'?'김원광':'김슬기',pname:'이서울',padS:fakePad(7),padP:fakePad(23),guardian:S.guardian}; }
@@ -5519,7 +5522,7 @@ function bindSwipe(){
 /* 약속을 마치고 돌아오면: 뚜껑이 닫히고 → 스티커가 '턱' 붙고 → 다시 열려요 */
 function lidMoment_old(gi){}
 function initScene(){
-  if(LV!=='e'||HASLV) document.body.insertAdjacentHTML('beforeend',`<a class="lvfix" href="${LV==='e'?'./':'../'}">‹ 학교급 다시 고르기<small>${LV==='e'?'초등학교':LV==='m'?'중학교':'고등학교'} 화면을 보고 있어요</small></a>`);
+  if(LV!=='e'||HASLV) document.body.insertAdjacentHTML('beforeend',`<a class="lvfix" href="${LV==='e'?'./':'../'}">‹ 연수 안내로<small>${LV==='e'?'초등학교':LV==='m'?'중학교':'고등학교'} 화면을 보고 있어요</small></a>`);
   const sc=document.getElementById('scene');
   if(!HASLV && INFO.showcase && location.hash!=='#teacher'){ document.body.insertAdjacentHTML('beforeend',landingHTML()); document.body.classList.add('on-landing'); requestAnimationFrame(fdLayout); setTimeout(fdLayout,300); return; }
   sc.classList.add('nofr','full'); SCN.full=true; SCN.framed=false;
