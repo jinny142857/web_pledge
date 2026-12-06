@@ -107,7 +107,7 @@
 .tb-head{display:flex;justify-content:space-between;align-items:center;color:#fff}
 .tb-head span{font-size:14px;letter-spacing:.12em;color:#9fb0ff;font-weight:600}.tb-head b{font-size:18px}
 .tb-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:10px 0 14px;overflow:hidden}.tb-bar i{display:block;height:100%;background:linear-gradient(90deg,#7b8cff,#c6a6ff);border-radius:3px;transition:width .6s}
-.tb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.tb-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}.tb-grid>.tb{flex:0 0 calc((100% - 16px)/3)}
 .tb{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:6px 2px;color:#fff;font:inherit;cursor:pointer}
 .tb-b{width:100%;max-width:112px;aspect-ratio:5/7;display:block;transition:transform .2s}
 .tb-b svg{width:100%;height:100%}
@@ -240,6 +240,7 @@ body.opn-on{overflow:hidden}
 .tb-b .tc-front b{font-size:13px}.tb-b .tc-front small{font-size:8.5px}.tb-b .tc-top{font-size:9px}.tb-b .tc-bk span{font-size:40px}.tb-b .tc-bk i{font-size:10px}
 .tb.next .tb-b{animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(160,170,255,.55))}
 .tb-b .tc-front b{color:#1b1d2a!important;filter:none!important}
+div.pstrip{border-color:#1C2552;background:#fff}.pstrip .ps-top{border-bottom-color:#E3E6F5}.pstrip .ps-row{background:linear-gradient(#F3F5FF,#E9ECFF)}
 </style>
 <style>
 
@@ -4683,7 +4684,7 @@ function qrSVG(text){
   }catch(e){ return ''; }
 }
 function stripHTML(){
-  return `<div class="pstrip ${LV!=='e'?'hello':''}"><div class="ps-top">${INFO.logo?`<img src="${INFO.logo}" alt="">`:''}${LV!=='e'?`<div class="ps-hi"><b>HELLO</b><small>${esc(INFO.school)} · AI·에듀테크 약속</small></div>`:`<div class="ps-sch">${esc(INFO.school)}<small>AI·에듀테크 약속</small></div>`}
+  return `<div class="pstrip"><div class="ps-top">${INFO.logo?`<img src="${INFO.logo}" alt="">`:''}<div class="ps-sch">${esc(INFO.school)}<small>AI·에듀테크 약속</small></div>
     <div class="ps-name"><i style="width:4.5mm"></i>학년<i style="width:4.5mm"></i>반<i style="width:4.5mm"></i>번<span style="margin-left:1.2mm">이름</span><i style="flex:1"></i></div></div>
     <div class="ps-row">${BADGES.map((b,i)=>`<div class="ps-v"><span class="ps-b">${fit(badgeSVG(i,false))}</span><b>${SHORT[i]}</b><small>${esc(b.name)}</small></div>`).join('')}</div></div>`;
 }
@@ -5183,24 +5184,38 @@ function fakePad(seed){
   return {inked:true,strokes,bounds(){ let a=1e9,b=1e9,c=-1e9,d=-1e9; strokes.forEach(s=>s.forEach(p=>{a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x);d=Math.max(d,p.y);})); return {x:a,y:b,w:c-a,h:d-b}; }};
 }
 function sampleData(){ return {grade:'3',cls:'1',num:'5',name:LV==='e'?'김원광':'김슬기',pname:'이서울',padS:fakePad(7),padP:fakePad(23),guardian:S.guardian}; }
+const SHEET_TH={
+ m:{frame:'#1C2552',frame2:'#FFC53A',kicker:'AI·EDUTECH CREW',kc:'#5B6BE0',primary:'#3D4FD1',title:null,band:['#1F2A5E','#141B40'],bandLine:'#3A4690',bandTxt:'칭호 카드 5장을 모두 모았어요!',bandC:'#FFD45A',cards:true,done:'칭호 완성'},
+ h:{frame:'#1E2B4D',frame2:'#C9A24A',kicker:'AI · EDUTECH  LITERACY  CERTIFICATE',kc:'#A8873A',primary:'#1E2B4D',title:'Retrosans',band:['#FFFFFF','#FBF8F0'],bandLine:'#D9C58F',bandTxt:'핵심가치 5개 인증 완료',bandC:'#A8873A',cards:false,done:'인증 완료'}};
 function layoutSheet(ctx,paint,A,k=1,D=liveData()){
+  const TH=SHEET_TH[LV]||SHEET_TH.m;
   const W=A4.W,H=A4.H,X=60,IW=W-120, FONT=css('--font'), center=W/2;
   const f=(sz,b)=>`${b?600:400} ${sz*k}px ${FONT}`;
-  const C={text:'#2B2620',muted:'#6B6359',primary:'#2E8B57',line:'#E7E2D8'};
+  const C={text:'#2B2620',muted:'#6B6359',primary:TH.primary,line:'#E7E2D8'};
   const T=(t,x,yy,sz,b,col,al='left')=>{ if(!paint) return; ctx.font=f(sz,b); ctx.fillStyle=col; ctx.textAlign=al; ctx.textBaseline='alphabetic'; ctx.fillText(t,x,yy); };
   const line=(yy)=>{ if(paint){ ctx.strokeStyle=C.line; ctx.lineWidth=1.2; ctx.setLineDash([4,5]); ctx.beginPath(); ctx.moveTo(X,yy); ctx.lineTo(X+IW,yy); ctx.stroke(); ctx.setLineDash([]); } };
   let y=58;
   // 머리
-  y+=14*k; T('약 속 인 증 서',center,y,12,true,'#B9821A','center');
+  y+=14*k; T(TH.kicker,center,y,LV==='h'?10.5:12,true,TH.kc,'center');
   y+=24*k; T(`${INFO.school} · 학기 초`,center,y,13,false,C.muted,'center');
-  y+=34*k; T(INFO.name,center,y,28,true,C.text,'center');
+  y+=36*k; if(paint){ ctx.font=TH.title?`400 ${31*k}px ${TH.title},${FONT}`:f(29,true); ctx.fillStyle=LV==='h'?'#1E2B4D':C.text; ctx.textAlign='center'; ctx.fillText(LV==='h'?'AI·에듀테크 활용 인증서':INFO.name,center,y); }
   y+=22*k; T(`${INFO.source.replace(/[「」]/g,'')} 핵심가치로 만든 약속`,center,y,10.5,false,'#9A9086','center');
   // 스티커 띠
-  y+=16*k; const bh=62*k, bw=bh/1.05, gap=IW/5, bandH=bh+58*k;
-  if(paint){ const g=ctx.createLinearGradient(0,y,0,y+bandH); g.addColorStop(0,'#FFF6E0'); g.addColorStop(1,'#FFEFD0');
-    ctx.fillStyle=g; rr(ctx,X,y,IW,bandH,18); ctx.fill(); ctx.strokeStyle='#F0DCAE'; ctx.lineWidth=1.2; rr(ctx,X,y,IW,bandH,18); ctx.stroke(); }
-  T('스티커 5개를 모두 모았어요!',center,y+22*k,14,true,C.primary,'center');
-  BADGES.forEach((b,i)=>{ const cx=X+gap*i+gap/2; if(paint&&A.badges[i]) ctx.drawImage(A.badges[i],cx-bw/2,y+30*k,bw,bh); T(b.name,cx,y+30*k+bh+16*k,11.5,true,textColor(i),'center'); });
+  y+=16*k; const bh=62*k, bw=bh/1.05, gap=IW/5, cardH=TH.cards?bh+46*k:0, bandH=TH.cards?cardH+62*k:bh+58*k;
+  if(paint){ const g=ctx.createLinearGradient(0,y,0,y+bandH); g.addColorStop(0,TH.band[0]); g.addColorStop(1,TH.band[1]);
+    ctx.fillStyle=g; rr(ctx,X,y,IW,bandH,LV==='h'?6:18); ctx.fill(); ctx.strokeStyle=TH.bandLine; ctx.lineWidth=1.2; rr(ctx,X,y,IW,bandH,LV==='h'?6:18); ctx.stroke();
+    if(LV==='h'){ ctx.strokeStyle=TH.bandLine; ctx.lineWidth=.8; rr(ctx,X+5,y+5,IW-10,bandH-10,3); ctx.stroke(); } }
+  T(TH.bandTxt,center,y+22*k,14,true,TH.bandC,'center');
+  BADGES.forEach((b,i)=>{ const cx=X+gap*i+gap/2;
+    if(TH.cards){ const cw=Math.min(gap-14,bw+26*k), cy=y+32*k;
+      if(paint){ ctx.save(); ctx.shadowColor='rgba(0,0,20,.35)'; ctx.shadowBlur=8; ctx.shadowOffsetY=3; ctx.fillStyle=b.color; rr(ctx,cx-cw/2,cy,cw,cardH,9); ctx.fill(); ctx.restore();
+        ctx.fillStyle='#FFFFFF'; rr(ctx,cx-cw/2+3,cy+3,cw-6,cardH-6,7); ctx.fill();
+        ctx.fillStyle=mix(b.color,'#FFFFFF',.85); rr(ctx,cx-cw/2+3,cy+3,cw-6,bh+18*k,7); ctx.fill();
+        ctx.font=`700 ${8.5*k}px ${FONT}`; ctx.fillStyle=b.color; ctx.textAlign='left'; ctx.fillText('#0'+(i+1),cx-cw/2+8,cy+14*k);
+        if(A.badges[i]) ctx.drawImage(A.badges[i],cx-bw/2,cy+14*k,bw,bh); }
+      T(MTITLE[i],cx,cy+bh+33*k,11.5,true,'#1B1D2A','center');
+      T(b.name,cx,cy+cardH+16*k,10.5,true,'#C9D0FF','center'); }
+    else { if(paint&&A.badges[i]) ctx.drawImage(A.badges[i],cx-bw/2,y+30*k,bw,bh); T(b.name,cx,y+30*k+bh+16*k,11.5,true,'#1E2B4D','center'); } });
   y+=bandH+18*k;
   // 약속: 두 단
   const colGap=26, colW=(IW-colGap)/2, fs=11.5, lh=16.5*k;
@@ -5240,7 +5255,7 @@ function layoutSheet(ctx,paint,A,k=1,D=liveData()){
   line(top+6);
   T('약속한 사람',X,top+30,14,true,C.text);
   if(paint&&A.ribbon) ctx.drawImage(A.ribbon,X+IW-34,top+4,32,38);
-  T('약속 완료',X+IW-40,top+30,12.5,true,C.primary,'right');
+  T(TH.done,X+IW-40,top+30,12.5,true,C.primary,'right');
   T(todayText(),X+IW-112,top+30,12.5,false,C.muted,'right');
   const sw=D.guardian?colW:IW;
   const sig=(cx,label,line2,pad)=>{
@@ -5335,7 +5350,7 @@ async function renderPassportSheet(D){
 
 async function renderSheet(D=liveData()){
   if(LV==='e') return renderPassportSheet(D);
-  try{ await Promise.all([document.fonts.load('400 16px Paperlogy'),document.fonts.load('700 16px Paperlogy')]); await document.fonts.ready; }catch(e){}
+  try{ await Promise.all([document.fonts.load('400 16px Paperlogy'),document.fonts.load('700 16px Paperlogy'),document.fonts.load('400 16px Retrosans')]); await document.fonts.ready; }catch(e){}
   const A={ logo: INFO.logo?await svgImg(decodeURIComponent(INFO.logo.split(',')[1]),240,204):null,
             badges: await Promise.all(BADGES.map((_,i)=>svgImg(badgeSVG(i,false),300,315))),
             ribbon: await svgImg(ribbonSVG(),128,152),
@@ -5346,8 +5361,12 @@ async function renderSheet(D=liveData()){
   const cv=document.createElement('canvas'); cv.width=W*SC; cv.height=H*SC;
   const ctx=cv.getContext('2d'); ctx.scale(SC,SC);
   ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
-  ctx.save(); ctx.strokeStyle='#2E8B57'; ctx.lineWidth=3; rr(ctx,22,22,W-44,H-44,16); ctx.stroke();
-  ctx.strokeStyle='#E9C46A'; ctx.lineWidth=1.2; rr(ctx,29,29,W-58,H-58,11); ctx.stroke(); ctx.restore();
+  const TH=SHEET_TH[LV]||SHEET_TH.m; ctx.save();
+  if(LV==='h'){ ctx.strokeStyle=TH.frame; ctx.lineWidth=7; ctx.strokeRect(20,20,W-40,H-40); ctx.strokeStyle=TH.frame2; ctx.lineWidth=1.4; ctx.strokeRect(31,31,W-62,H-62); ctx.lineWidth=.7; ctx.strokeRect(35,35,W-70,H-70);
+    ctx.fillStyle=TH.frame2; [[31,31],[W-31,31],[31,H-31],[W-31,H-31]].forEach(([x,y])=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4); ctx.fillRect(-5,-5,10,10); ctx.restore(); }); }
+  else { ctx.strokeStyle=TH.frame; ctx.lineWidth=6; rr(ctx,20,20,W-40,H-40,22); ctx.stroke();
+    const segW=(W-74)/5; BADGES.forEach((b,i)=>{ ctx.fillStyle=b.color; ctx.fillRect(37+segW*i,30,segW,5); ctx.fillRect(37+segW*i,H-35,segW,5); }); }
+  ctx.restore();
   layoutSheet(ctx,true,A,k,D);
   const url=cv.toDataURL('image/png');
   const blob=await new Promise(res=>cv.toBlob(b=>res(b),'image/png'));
