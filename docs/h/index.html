@@ -251,6 +251,21 @@ div.pstrip{border:.6mm solid #1E2B4D;border-radius:1.5mm;background:#fff;box-sha
 .bk-sp small{white-space:nowrap;min-height:0;overflow:hidden;font-size:7px;letter-spacing:.12em}
 .bk-cv>*{transition:opacity .25s .2s}.bk:not(.open) .bk-cv>*{opacity:0;transition-delay:0s}
 .bs-tip{margin:8px 0 2px;text-align:center;font-size:12px;color:#8A90A8}
+
+/* 책 톤: 인증 전 = 리넨, 인증 후 = 가치색을 깊게 누른 클로스 + 아이보리 박 */
+.bk:not(.got) .bk-sp,.bk:not(.got) .bk-cv{color:#5E6378}
+.bk:not(.got) .bk-sp::after{border-color:rgba(94,99,120,.25)}
+.bk:not(.got) .bk-sp::before{background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.35) 28%,rgba(255,255,255,0) 55%,rgba(0,0,0,.08))}
+.bk:not(.got) .bk-no{color:var(--ac);opacity:1}
+.bk:not(.got) .bk-sp b{color:#4A4F63}
+.bk:not(.got) .bk-go{background:#1E2B4D;color:#fff}
+.bk.got .bk-sp b,.bk.got .bk-cv b{color:#F3EEE4!important;text-shadow:none!important}
+.bk.got .bk-sp::after{border-color:var(--ac)!important;opacity:.7}
+.bk.got .bk-no{color:var(--ac);opacity:1}
+.bk.got .bk-cv::after{border-color:rgba(243,238,228,.55)!important}
+.bk.got .bk-go{background:#F3EEE4!important;color:#1E2B4D!important}
+.bk.got .bk-cv small,.bk.got .bk-cv em{color:#E6E0D4}
+@keyframes bkGlow{0%,100%{filter:none}40%{filter:brightness(1.25) drop-shadow(0 0 5px rgba(243,238,228,.8))}}
 </style>
 <style>
 
@@ -4526,10 +4541,10 @@ function boardHTML(pre){
    <button type="button" class="tb-cta ${open?'open':''}" data-go="sign">${open?'✍️ 칭호 5개 완성! 서약하러 가기':'🔒 칭호 5개를 모으면 서약서가 열려요'}</button></div>`;
  }
  /* 고등: 인증서 책장 — 책등을 누르면 책이 빠져나와 표지가 돌아오고, 표지를 누르면 그 항목 검증으로 들어가요 */
- const books=BADGES.map((b,i)=>{ const got=S.earned[i], c=got?b.color:mix(b.color,'#9AA0B4',.62);
-  return `<div class="bk ${got?'got':''}" data-i="${i}" style="--c:${c}">
+ const books=BADGES.map((b,i)=>{ const got=S.earned[i], c=got?mix(b.color,'#161B2E',.56):'#E4E1DA', ac=got?mix(b.color,'#FFFFFF',.55):mix(b.color,'#161B2E',.3);
+  return `<div class="bk ${got?'got':''}" data-i="${i}" style="--c:${c};--ac:${ac}">
    <div class="bk-pull"><i class="bk-sh"></i><div class="bk-turn">
-    <div class="bk-sp"><span class="bk-no">${String(i+1).padStart(2,'0')}</span><span class="bk-hx">${got?'<svg viewBox="0 0 20 22"><path d="M10 1L19 6V16L10 21L1 16V6Z" fill="#E8C66A"/><path d="M6 11l3 3 5-6" fill="none" stroke="#5a4210" stroke-width="2" stroke-linecap="round"/></svg>':''}</span><b>${esc(b.name)}</b><small>${VEN[i]}</small></div>
+    <div class="bk-sp"><span class="bk-no">${String(i+1).padStart(2,'0')}</span><span class="bk-hx">${got?'<svg viewBox="0 0 20 22"><path d="M10 1L19 6V16L10 21L1 16V6Z" fill="none" stroke="#F3EEE4" stroke-width="1.6"/><path d="M6 11l3 3 5-6" fill="none" stroke="#F3EEE4" stroke-width="2" stroke-linecap="round"/></svg>':''}</span><b>${esc(b.name)}</b><small>${VEN[i]}</small></div>
     <div class="bk-cv"><small>인증 항목 ${String(i+1).padStart(2,'0')} · ${VEN[i]}</small><span class="bk-badge">${hexCert(i,!got)}</span><b>${esc(b.name)}</b><em>${esc(b.desc)}</em><span class="bk-go">${got?'인증 완료 · 다시 보기':'검증 시작 →'}</span></div>
    </div></div>
    <button type="button" class="bk-hit" data-book="${i}" aria-label="${esc(b.name)} ${got?'인증 완료':'인증 전'}"></button></div>`; }).join('');
