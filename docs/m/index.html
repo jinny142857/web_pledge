@@ -242,6 +242,21 @@ body.opn-on{overflow:hidden}
 .tb.next .tb-b{animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(160,170,255,.55))}
 .tb-b .tc-front b{color:#1b1d2a!important;filter:none!important}
 div.pstrip{border-color:#1C2552;background:#fff}.pstrip .ps-top{border-bottom-color:#E3E6F5}.pstrip .ps-row{background:linear-gradient(#F3F5FF,#E9ECFF)}
+
+/* 가치 화면 단계 표시 */
+.gsteps{position:sticky;top:8px;z-index:30;display:flex;align-items:center;margin:14px 0 4px;padding:7px 8px;border-radius:999px;list-style:none;background:rgba(18,22,52,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.12)}
+.gsteps li{flex:1;display:flex;align-items:center;gap:6px;min-width:0;padding:2px 4px;color:rgba(255,255,255,.5);font-size:13px;font-weight:700;white-space:nowrap;cursor:default}
+.gsteps li+li::before{content:"";flex:0 0 10px;height:2px;margin-right:2px;border-radius:2px;background:rgba(255,255,255,.2)}
+.gsteps li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);transition:background .3s,box-shadow .3s}
+.gsteps li span{overflow:hidden;text-overflow:ellipsis}
+.gsteps li.done{color:rgba(255,255,255,.85);cursor:pointer}
+.gsteps li.done i{background:var(--gc);box-shadow:none;color:#fff}
+.gsteps li.done+li::before{background:var(--gc)}
+.gsteps li.now{color:#fff;cursor:pointer}
+.gsteps li.now i{background:#fff;color:var(--gcd,#222);box-shadow:0 0 0 3px var(--gt),0 0 12px var(--gc);animation:gsPulse 1.8s ease-in-out infinite}
+@keyframes gsPulse{50%{box-shadow:0 0 0 5px var(--gt),0 0 16px var(--gc)}}
+@media (max-width:380px){.gsteps li{font-size:12px;gap:4px}.gsteps li i{width:20px;height:20px}}
+@media (prefers-reduced-motion:reduce){.gsteps li.now i{animation:none}}
 </style>
 <style>
 
@@ -4100,6 +4115,21 @@ function buildStart(){
 const PAGEREF={ e:[[40,40,40,41,41],[40,40,41],[40,40,40,41],[40,40,40,41],[40,40,41]],
   m:[[47,47,48],[47,47,48],[47,47,48],[47,47,48],[47,47,48]], h:[[54,54,55],[54,54,55],[54,54,55],[54,54,55],[54,54,55]] };
 const pref=(gi,k)=>((PAGEREF[LV]||[])[gi]||[])[k];
+
+/* 가치 화면 단계 표시: 만화(스토리·브리핑) → 미션 → 약속 다짐 → 보상 */
+const GSTEPS={ e:['만화','미션','약속','스티커'], m:['스토리','미션','약속','칭호'], h:['브리핑','미션','약속','인증'] };
+function stepsHTML(gi){ return `<ol class="gsteps" id="gs${gi}" aria-label="진행 단계">${(GSTEPS[LV]||GSTEPS.e).map((t,k)=>`<li data-gs="${k}"><i>${k+1}</i><span>${t}</span></li>`).join('')}</ol>`; }
+function gsUpdate(gi){
+ const el=document.getElementById('gs'+gi); if(!el) return;
+ const idx=S.earned[gi]?4:({watch:0,quiz:1,promise:2})[S.stage[gi]]??0;
+ el.querySelectorAll('li').forEach((li,k)=>{ li.classList.toggle('done',k<idx); li.classList.toggle('now',k===idx); li.querySelector('i').textContent=k<idx?'✓':k+1; li.setAttribute('aria-current',k===idx?'step':'false'); });
+}
+document.addEventListener('click',e=>{
+ const li=e.target.closest('.gsteps li'); if(!li||!(li.classList.contains('done')||li.classList.contains('now'))) return;
+ const gi=+li.parentElement.id.slice(2), k=+li.dataset.gs;
+ const tgt=k===0?document.getElementById('br'+gi):k===1?document.getElementById('qz'+gi):k===2?document.getElementById('pr'+gi):null;
+ if(tgt&&!tgt.hidden) tgt.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
+});
 function buildGroup(gi){
   const g=GROUPS[gi], b=BADGES[gi], n=g.items.length;
   const cards=g.items.map((it,k)=>`<button type="button" class="card" aria-pressed="false" data-g="${gi}" data-k="${k}" style="--k:${k}"><span class="txt">${esc(it.t)}${pref(gi,k)?`<small class="gp">가이드 p.${pref(gi,k)}</small>`:''}</span><span class="pk" aria-hidden="true"><svg viewBox="0 0 40 32" aria-hidden="true"><g class="heart"><path d="M20 9 C17 7 15 5.2 15 3.4 C15 2 16 1 17.4 1 C18.6 1 19.5 1.6 20 2.6 C20.5 1.6 21.4 1 22.6 1 C24 1 25 2 25 3.4 C25 5.2 23 7 20 9Z" fill="#FF6F91" stroke="#fff" stroke-width="1"/></g><g class="hl"><g class="up"><path d="M16.5 22 V11" stroke="#C98F6E" stroke-width="5.4" stroke-linecap="round"/><path d="M16.5 22 V11" stroke="#FFE7D6" stroke-width="3.4" stroke-linecap="round"/></g><g class="hook"><path d="M17 22 C16 14 22 11 24 16" fill="none" stroke="#C98F6E" stroke-width="5.4" stroke-linecap="round"/><path d="M17 22 C16 14 22 11 24 16" fill="none" stroke="#FFE7D6" stroke-width="3.4" stroke-linecap="round"/></g><rect x="3" y="18" width="17" height="12" rx="5" fill="#FFE7D6" stroke="#C98F6E" stroke-width="1.4"/><path d="M8 18 v3 M12.5 18 v3" stroke="#C98F6E" stroke-width="1.2" stroke-linecap="round"/></g><g class="hr"><rect x="20" y="18" width="17" height="12" rx="5" fill="#FFE7D6" stroke="#C98F6E" stroke-width="1.4"/><path d="M27.5 18 v3 M32 18 v3" stroke="#C98F6E" stroke-width="1.2" stroke-linecap="round"/><g class="up"><path d="M23.5 22 V11" stroke="#C98F6E" stroke-width="5.4" stroke-linecap="round"/><path d="M23.5 22 V11" stroke="#FFE7D6" stroke-width="3.4" stroke-linecap="round"/></g><g class="hook"><path d="M23 22 C24 14 18 11 16 16" fill="none" stroke="#C98F6E" stroke-width="5.4" stroke-linecap="round"/><path d="M23 22 C24 14 18 11 16 16" fill="none" stroke="#FFE7D6" stroke-width="3.4" stroke-linecap="round"/></g></g></svg><span class="t-off">약속해요</span><span class="t-on">약속했어요!</span></span></button>`).join('');
@@ -4112,6 +4142,7 @@ function buildGroup(gi){
       <p class="gdesc">${esc(b.desc)}</p>
       <div class="gprog" aria-live="polite"><span class="pdots" aria-hidden="true">${g.items.map(()=>'<i></i>').join('')}</span><span class="ptxt" id="pt${gi}"></span></div></div>
     </div>
+    ${stepsHTML(gi)}
     ${briefHTML(gi)}
     <div class="promise" id="pr${gi}" hidden>
       <p class="guide">약속을 하나씩 읽고, 지킬 수 있으면 눌러서 <b>새끼손가락</b>을 걸어 주세요.</p>
@@ -4268,6 +4299,7 @@ function endBrief(gi){
 }
 function showStage(gi, scroll){
   const st=S.earned[gi]?'promise':S.stage[gi], qz=$('#qz'+gi), pr=$('#pr'+gi);
+  gsUpdate(gi);
   qz.hidden = st==='watch'; pr.hidden = st!=='promise';
   const vw=document.getElementById('vw'+gi); if(vw){ vw.disabled=S.earned[gi]||groupDone(gi); vw.textContent = (S.earned[gi]||groupDone(gi)) ? '✓ 약속했어요' : '🤙 이 약속을 지킬게요'; }
   if(S.quizPick[gi]>=0 && LV!=='e') markQuiz(gi,S.quizPick[gi]);
@@ -5019,7 +5051,7 @@ function centerRect(){ const W=Math.min(220,innerWidth*.56), H=W*1.05; return {x
 
 function celebrate(gi){
   const b=BADGES[gi];
-  S.playing=true; S.earned[gi]=true; S.celebGi=gi; S.pendingReg=gi;
+  S.playing=true; S.earned[gi]=true; S.celebGi=gi; S.pendingReg=gi; gsUpdate(gi);
   $('#live').textContent=`${b.name} ${LV==='e'?'스티커를 받았어요':LV==='m'?'칭호를 얻었어요':'인증을 받았어요'}!`;
   if(reduced()){ S.playing=false; refreshGroup(gi); toast(`${b.name} ${LV==='e'?'스티커를 받았어요':LV==='m'?'칭호를 얻었어요':'인증을 받았어요'}!`); return later(()=>go(0),900); }
 
