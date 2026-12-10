@@ -1722,6 +1722,97 @@ body.printing{--text:#2B2620;--muted:#6B6359;--primary:#2E8B57;--line:#E7E2D8}
 .collected{background:var(--glass-strong)!important}
 .f input{background:rgba(255,255,255,.95)!important;color:#2B2620}
 .card.on{background:linear-gradient(140deg,rgba(60,76,150,.92),rgba(36,48,108,.85)),var(--gt)!important}
+/* ════════ 초등: 밝은 파스텔 테마 (하늘·라벤더·분홍) ════════ */
+:root{
+  --bg:#EAF2FF; --card:#FFFFFF; --text:#2A2246; --muted:#6A6390;
+  --line:rgba(80,70,150,.14);
+  --glass:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.66));
+  --glass-strong:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.82));
+  --glass-border:1px solid rgba(255,255,255,.95);
+  --glass-shadow:0 14px 30px -14px rgba(96,74,170,.38),inset 0 1px 0 #fff;
+}
+html{background:#CFE3FF}
+body::before{background:
+  radial-gradient(60% 18% at 18% 10%,rgba(255,255,255,.75),transparent 70%),
+  radial-gradient(50% 16% at 86% 34%,rgba(255,255,255,.6),transparent 70%),
+  radial-gradient(56% 18% at 12% 72%,rgba(255,255,255,.5),transparent 70%),
+  radial-gradient(2px 2px at 14% 22%,#fff,transparent),radial-gradient(2px 2px at 80% 14%,#fff,transparent),
+  radial-gradient(1.6px 1.6px at 46% 58%,#fff,transparent),radial-gradient(2px 2px at 90% 66%,#fff,transparent),
+  radial-gradient(1.6px 1.6px at 26% 88%,#fff,transparent),
+  linear-gradient(180deg,#A9D8FF 0%,#C9C1FF 46%,#F6CDEB 100%)!important}
+body{color:var(--text)}
+/* 유리판 → 밝은 우윳빛 카드 */
+.ghead,.quiz,.player,.fields,.after,.notice,.collected,.back,.snd,.lvback,.mini,.gwrap .fields,.promise .cards .card:not(.on),.preview,
+.intro,.card,.dv-prog,.gwrap,.tcard,.tsec,.sigbox,.pad-wrap,.mcard,.ld-card{
+  background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.7))!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 14px 30px -14px rgba(96,74,170,.4),inset 0 1px 0 #fff!important;color:var(--text)}
+.ghead{box-shadow:inset 4px 0 0 var(--gc),0 14px 30px -14px rgba(96,74,170,.4)!important}
+.intro::after,.ghead::after,.fields::after,.notice::after,.quiz::after,.tcard::after,.tsec::after{background:none!important}
+.snd,.back,.lvback{color:#4B3F86!important;box-shadow:0 3px 0 rgba(120,100,200,.25),0 8px 16px -8px rgba(96,74,170,.4)!important}
+.bar,.dock{background:rgba(255,255,255,.82)!important;border:1px solid #fff!important;box-shadow:0 14px 30px -12px rgba(96,74,170,.45)!important;color:var(--text)}
+.dock button,.dock .dl{color:#4B3F86!important}
+.mcard{color:var(--text)}
+.mdim{background:rgba(70,60,130,.35)}
+.h-title,.start-head .h-title{color:#2A2246!important}
+.guide,.btitle small,.plock,.mx-src{color:#6A6390!important}
+.btitle{color:#2A2246}
+.toast{background:#2A2246!important;color:#fff!important}
+/* 시작 화면 문구 */
+.start-head *{text-shadow:none!important}
+.intro{color:var(--text)}
+/* 여권 표지: 라벤더 */
+.pp-cover{background:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(160deg,#9A8CF0,#7E6BE0 55%,#6C58D2)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 16px 0 20px -12px rgba(40,20,90,.35),2px 3px 0 #FFFFFF,4px 6px 0 #E6E0FA,6px 9px 0 #FFFFFF,8px 12px 0 #DCD4F6,11px 16px 0 -1px #6C58D2,0 26px 50px -14px rgba(80,60,170,.55)!important}
+.pp-cover::before{border-color:rgba(255,255,255,.65)!important}
+.pp-cover b{color:#FFFFFF!important;text-shadow:0 2px 0 rgba(60,40,140,.35)!important}
+.pp-cover small,.pp-cover em{color:#F1EDFF!important}
+.pp-book{border:1px solid #fff!important;box-shadow:2px 3px 0 #fff,4px 6px 0 #E6E0FA,6px 9px 0 #fff,8px 12px 0 #DCD4F6,11px 16px 0 -1px #8C7BE8,0 26px 50px -14px rgba(80,60,170,.5)!important}
+.pp-page.id header span{color:#6C58D2}.pp-page header b{color:#2A2246}.pp-cnt{color:#6C58D2!important}
+/* 브리핑 */
+.player{border-radius:20px}
+.pmean{color:var(--text)}
+/* 단계 표시 */
+.gsteps{background:rgba(255,255,255,.88);box-shadow:0 8px 20px -8px rgba(96,74,170,.45),inset 0 0 0 1px #fff}
+.gsteps li{color:#9A93BE}
+.gsteps li+li::before{background:#DCD6F2}
+.gsteps li i{background:#F1EEFB;box-shadow:inset 0 0 0 1.5px #D3CCEE;color:#8E86B4}
+.gsteps li.done{color:#4B3F86}
+.gsteps li.now{color:#2A2246}
+.gsteps li.now i{background:var(--gc);color:#fff}
+/* 미션 */
+.mz-guide{background:#F4F1FF!important;color:var(--text)!important}
+.mz-screen,.mz-chat{background:linear-gradient(160deg,#EEF0FF,#F7EEFB)!important;box-shadow:inset 0 0 0 1px rgba(140,120,220,.18)}
+.mz-room{color:#6A6390!important}
+.mx-lab{color:#2A2246}
+.mx-lab small{color:#6A6390}
+.mx-lab em{background:#EEEAFB;color:#4B3F86}
+.mx-opt{background:#FFFFFF;border-color:#E3DEF6;color:#2A2246;box-shadow:0 3px 0 #E6E1F7}
+.mx-opt i{border-color:#C9C1EA;color:#fff}
+.mx-opt.on{background:#fff;border-color:var(--gc);box-shadow:0 3px 0 var(--gc),0 0 0 3px var(--gt)}
+.mx-meter{background:rgba(255,255,255,.75);color:#2A2246}
+.mx-meter small{color:#6A6390}
+.mx-shield .band{fill:#D9DDF5}
+.mx-heart path:first-of-type{fill:#F1E6F6}
+.mx-coach img{border-color:#fff}
+.mx-coach p{box-shadow:0 6px 14px -8px rgba(96,74,170,.45)}
+.mz-doc{box-shadow:0 10px 24px -12px rgba(96,74,170,.4)}
+.mz-tray{background:rgba(255,255,255,.75)!important;color:#6A6390}
+.qfb{color:var(--text)}
+/* 약속 카드 */
+.promise .cards .card{color:var(--text)}
+.card .dot{border-color:#C9C1EA}
+/* 서명 */
+.fields input,.fields select{background:#fff!important;color:var(--text)!important;border-color:#DCD6F2!important}
+.sigbox,.pad-wrap{background:#fff!important}
+.ped{background:radial-gradient(70% 70% at 50% 30%,#FFFFFF,#E9E3FB 70%,#D9D0F6)!important;box-shadow:0 0 14px rgba(150,120,255,.35),0 4px 0 #C8BEEE!important}
+.player.lv-e .pmean{background:radial-gradient(60% 50% at 50% 32%,var(--gt),transparent 70%),linear-gradient(180deg,#FFFFFF,#F1ECFF)!important;color:#2A2246!important}
+.player.lv-e .pmean *{text-shadow:none!important}
+.player.lv-e .pmean p,.player.lv-e .pmean b{color:#2A2246!important}
+.player.lv-e .pmean small{color:#6A6390!important}
+.mx-heart path:first-of-type{stroke:#F2B8D4}
+.mx-shield path[fill="none"]{stroke:#B9C3EE}
+.mx-shield rect[fill="#fff"],.mx-shield path[stroke="#fff"]:not([d^="M50"]){}
 </style>
 </head>
 <body>
