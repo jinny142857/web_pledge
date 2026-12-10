@@ -160,6 +160,8 @@
 @keyframes gsPulse{50%{box-shadow:0 0 0 5px var(--gt),0 0 16px var(--gc)}}
 @media (max-width:380px){.gsteps li{font-size:12px;gap:4px}.gsteps li i{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.gsteps li.now i{animation:none}}
+.gsteps li{flex:1 1 auto}
+@media (max-width:440px){.gsteps{padding:6px 6px}.gsteps li{gap:4px;padding:2px 2px;font-size:12.5px}.gsteps li+li::before{flex-basis:6px;margin-right:1px}.gsteps li i{width:20px;height:20px;font-size:11px}}
 
 /* ── 미션 시각 개선 ── */
 .mx-scene{position:relative;margin:0 0 12px;border-radius:18px;aspect-ratio:16/10;background-size:cover;background-position:center 35%;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 8px 20px rgba(0,0,0,.3)}
